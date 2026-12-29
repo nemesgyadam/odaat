@@ -1,0 +1,11 @@
+{
+  "usd_per_kwh": 0.10,
+  "ingyenes_hivas_usd": 0.0001,
+  "szuletes_usd": 0,
+  "ki_fizet": "aki a világot futtatja",
+  "alap_elme": "kicsi",
+  "modellek": {
+    "nagy": {"hivo": "claude", "modell": "claude-sonnet-5-6", "foglalas": 0.03},
+    "kicsi": {"hivo": "claude", "modell": "claude-haiku-5-5", "foglalas": 0.002}
+  }
+}

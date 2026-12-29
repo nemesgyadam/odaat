@@ -1,0 +1,6 @@
+{
+  "anna": {"ember": true, "ir": ["muhely"]},
+  "bela": {"felel": "anna", "ir": ["muhely"]},
+  "cili": {"felel": "anna", "ir": ["muhely"]},
+  "_ujszulott": {"felel": "anna", "ir": ["muhely"]}
+}

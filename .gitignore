@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+.env
+
+# saját világok és futások: naplók, könyvelés, állapot
+/szerkeszto/vilagok/
+/kiserletek/
+*.zar
+futtato.json
+futtato.log
+allapot.json

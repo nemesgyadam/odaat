@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odaát</title>
+<style>
+:root{color-scheme:dark;--bg:#17181a;--p:#262626;--ink:#efefef;--dim:#ababab;--v:#3a3a3a;--kek:#338ced;--nar:#e76624;--zold:#4cc46a;--sarga:#e8b93c;--piros:#f07878;--link:#7db4f5;--mez:#1b1c1e}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+header{background:#000;display:flex;align-items:center;gap:8px 12px;padding:10px 18px;flex-wrap:wrap}h1{font-size:20px;font-weight:700;margin:0 8px 0 0}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--mez);border:1px solid #555;border-radius:4px;padding:4px 10px}
+button{cursor:pointer}button:hover:not(:disabled){background:#303134}button:disabled{color:#777;border-color:#3a3a3a;cursor:default}
+button.fo{background:#1f4e86;border-color:var(--kek)}button.fo:hover:not(:disabled){background:#2861a4}button.veszely{border-color:#8a4a4a}
+:focus-visible{outline:2px solid var(--kek);outline-offset:-1px}
+.pan{background:var(--p);border-radius:4px;padding:10px 14px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.pan>.fej{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.pan h2{font-size:15px;font-weight:600;margin:0;flex:1 1 auto}
+.gorg{overflow:auto;min-height:0;flex:1}
+.dim{color:var(--dim)}.kis{margin:0 0 8px;color:var(--dim)}
+summary{cursor:pointer;color:var(--link);padding:2px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mez);border-radius:4px;padding:10px;font:14px/1.45 ui-monospace,Menlo,monospace;margin:3px 0 10px}
+mark{background:#1f4e86;color:inherit;border-radius:2px}
+dialog{background:var(--p);color:var(--ink);border:1px solid #666;border-radius:6px;padding:16px 18px;width:min(520px,92vw)}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{font-size:16px;margin:0 0 8px}dialog label{display:block;margin:10px 0 3px;color:var(--dim)}dialog input[type=text],dialog select,dialog textarea{width:100%}dialog .gombok{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}dialog p{margin:6px 0}
+#tip{position:fixed;inset:auto;margin:0;color:var(--ink);z-index:99;max-width:380px;background:#101112;border:1px solid #666;border-radius:4px;padding:8px 11px;pointer-events:none;white-space:pre-line}[hidden]{display:none!important}
+footer{padding:4px 18px 8px;color:var(--dim);display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:space-between}
+.pan{min-height:0}#elo,#szerk,#agens{flex:1;min-height:0;display:grid;gap:8px;padding:8px 12px}
+.ful{display:flex;gap:4px;flex-wrap:wrap}.ful a{color:var(--ink);text-decoration:none;border:1px solid #555;border-radius:4px;padding:4px 12px;background:var(--mez)}.ful a:hover{background:#303134}.ful a[aria-current=page]{background:#1f4e86;border-color:var(--kek)}
+#vnev{font-size:16px;font-weight:600;border-left:1px solid #555;padding-left:14px;margin-left:4px}#vgomb{display:flex;gap:6px;flex-wrap:wrap}.al{white-space:nowrap;color:var(--c)}.al i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+#allapot{color:var(--dim);margin-left:auto;text-align:right}#elo svg text{fill:var(--dim);font-size:14px}#elo svg{display:block;max-width:100%}
+dialog .ketto{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px 12px;align-items:center}dialog .ketto label{margin:0}dialog input[type=number]{width:100%}
+#elo{
+&.fo{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1.45fr) minmax(0,1fr)}
+&.egy{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1.25fr) auto}
+.szamok{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.szam{background:var(--p);border-radius:4px;padding:9px 14px}.szam b{display:block;font-size:26px;line-height:1.15;font-weight:650}.szam>span{color:var(--dim)}.szam b small{font-size:15px;font-weight:400;color:var(--dim)}
+table{border-collapse:collapse;width:100%}& [data-g=v] table{min-width:680px}[data-g=l] table{min-width:600px}th{position:sticky;top:0;background:var(--p);z-index:1;font-weight:400;color:var(--dim);text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid #505050;white-space:nowrap}
+th button{all:unset;cursor:pointer}th button:hover{color:var(--ink)}th button:focus-visible{outline:2px solid var(--kek)}
+td{padding:5px 10px 5px 0;border-bottom:1px solid var(--v);vertical-align:top}.r{text-align:right!important;font-variant-numeric:tabular-nums}td.r,td.nw{white-space:nowrap}
+tr[data-v]{cursor:pointer}tr[data-v]:hover td{background:#303134}tr[data-v] td:first-child{color:var(--link)}
+.al{white-space:nowrap}.al i,.pt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}.al{color:var(--c)}
+.sav{display:inline-block;width:64px;height:7px;background:#454545;border-radius:4px;vertical-align:1px;margin-right:7px;overflow:hidden}.sav i{display:block;height:100%;background:var(--kek)}
+.szuro{display:flex;gap:4px;flex-wrap:wrap}.szuro button{padding:2px 9px}.szuro [aria-pressed=true]{background:#1f4e86;border-color:var(--kek)}
+.hir{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 9px;padding:7px 0;border-bottom:1px solid var(--v)}.hir .pt{margin:5px 0 0}.hir time{color:var(--dim);white-space:nowrap}.hir p{margin:0;overflow-wrap:anywhere}.hir .vl{color:var(--dim)}
+.hir[data-v]{cursor:pointer}.hir[data-v]:hover{background:#303134}
+.mero{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.mero svg{height:100%;min-height:80px;max-height:170px;flex:0 1 170px}.mero .nagy{font-size:20px;font-weight:650}
+.jm{display:flex;gap:4px 16px;flex-wrap:wrap;color:var(--dim)}.jm i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px}
+.oszl{flex:1;min-height:90px;display:flex;align-items:stretch;gap:4px;border-bottom:1px solid #666;margin-top:8px}.oszl button{flex:1 1 0;max-width:46px;min-width:6px;background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}.oszl button:hover{background:#303134}
+.oszl i{display:block;border-radius:2px 2px 0 0}.oszl em{font-style:normal;text-align:center;line-height:1.2;color:var(--dim)}
+#rajz{flex:1;min-height:120px;position:relative}
+.c4{grid-column:span 4}.c8{grid-column:span 8}
+
+}
+#szerk{grid-template-columns:minmax(250px,300px) minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(0,1.2fr);
+#sav{grid-area:1/1/2/-1;display:flex;flex-direction:column;gap:6px}#sav:empty{display:none}
+.jelzes{background:#3a3214;border:1px solid #7a6420;border-radius:4px;padding:8px 14px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}.jelzes.baj{background:#3d1f1f;border-color:#8a4a4a}.jelzes span{flex:1 1 300px}
+#reszek{grid-area:2/1/4/2}#kozep{grid-area:2/2/4/3}#tarp{grid-area:2/3/3/4}#elop{grid-area:3/3/4/4}
+.csop{display:flex;align-items:center;gap:8px;color:var(--dim);margin:12px 0 2px;border-bottom:1px solid #505050;padding-bottom:4px}.csop:first-child{margin-top:0}.csop span{flex:1}.csop button{padding:1px 8px}
+.resz{display:flex;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--v);border-radius:0;background:none;padding:6px 6px}.resz span:first-child{flex:1;overflow-wrap:anywhere}.resz .dim{white-space:nowrap}
+.resz[aria-current=true]{background:#1f4e86}.resz[aria-current=true] .dim{color:#d5e6fb}
+.elem{border:1px solid #4a4a4a;border-radius:4px;margin-bottom:8px;background:#202122}.elem>.sor{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--v)}
+.elem>.sor .hol{flex:1 1 160px}.elem>.sor button{padding:2px 8px}.elem .ssz{color:var(--dim);font-variant-numeric:tabular-nums;min-width:20px}
+.elem textarea{display:block;width:100%;border:0;border-radius:0;background:none;resize:vertical;min-height:44px;padding:8px 10px;font:14px/1.45 ui-monospace,Menlo,monospace;overflow:hidden}
+.elem>.lab{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:5px 8px;border-top:1px solid var(--v);color:var(--dim)}
+.cimke{display:inline-block;border-radius:3px;padding:1px 7px;background:#3a3a3a;white-space:nowrap}.cimke.et{background:#16406e}.cimke.mod{background:#5a4712}.cimke.kezi{background:#5a2a2a}
+label.pipa{display:inline-flex;gap:6px;align-items:center;cursor:pointer}input[type=checkbox]{width:16px;height:16px;padding:0;accent-color:var(--kek)}
+table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:var(--p);z-index:1;font-weight:400;color:var(--dim);text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid #505050}
+td{padding:5px 10px 5px 0;border-bottom:1px solid var(--v);vertical-align:middle}td input[type=text],td input[type=number]{width:100%;min-width:70px}td select{max-width:100%}
+.urlap{display:grid;grid-template-columns:minmax(180px,auto) minmax(0,1fr);gap:10px 14px;align-items:start;margin-bottom:14px}.urlap>label{padding-top:5px}.urlap input,.urlap select{width:min(240px,100%);display:block;margin-bottom:3px}
+h3{font-size:14px;font-weight:600;margin:14px 0 6px}
+.tar{border-bottom:1px solid var(--v);padding:7px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.tar b{font-weight:600}.tar p{margin:0;grid-column:1/2;overflow-wrap:anywhere}.tar button{grid-column:2;grid-row:1/3;align-self:start}.tar details{grid-column:1/-1}
+.szuro{display:flex;gap:4px;flex-wrap:wrap}.szuro button{padding:2px 9px}.szuro [aria-pressed=true]{background:#1f4e86;border-color:var(--kek)}
+
+}
+#agens{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+table{border-collapse:collapse;width:100%}th{position:sticky;top:0;background:var(--p);font-weight:400;color:var(--dim);text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid #505050}td{padding:6px 10px 6px 0;border-bottom:1px solid var(--v);vertical-align:top;overflow-wrap:anywhere}
+tr[data-ag]{cursor:pointer}tr[data-ag]:hover td{background:#303134}tr[data-ag] td:first-child{color:var(--link);white-space:nowrap}
+.tar{border-bottom:1px solid var(--v);padding:7px 0}.tar p{margin:0}.cimke{display:inline-block;border-radius:3px;padding:1px 7px;background:#3a3a3a}.szuro{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.szuro button{padding:2px 9px}.szuro [aria-pressed=true]{background:#1f4e86;border-color:var(--kek)}
+}
+@media(max-width:1360px){#elo .sav{width:36px}#elo td,#elo th{padding-right:8px}}
+@media(max-width:1100px),(max-height:640px){body{height:auto}#elo,#szerk,#agens{display:flex;flex-direction:column}#elo .pan,#agens .pan{max-height:520px}#szerk .gorg{overflow:visible}#elo .szamok{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#elo .oszl{min-height:160px}#rajz{min-height:220px}#elo .mero{min-height:190px}}
+</style></head><body>
+<header><h1>Odaát</h1><nav class="ful" id="nav"></nav><span id="vnev" hidden></span><nav class="ful" id="vful"></nav><span id="vgomb"></span><span id="allapot"></span><span id="kapcs" class="al"></span></header>
+<main id="elo"></main>
+<main id="szerk" hidden>
+<div id="sav"></div>
+<section class="pan" id="reszek"><div class="fej"><h2 data-tip="A világ mappájának szerkeszthető részei. Kattints egyre, és középen megnyílik.">A világ részei</h2></div><div class="gorg" id="lista"></div></section>
+<section class="pan" id="kozep"><div class="fej"><h2 id="kcim" data-tip="A bal oldalt kiválasztott rész. Itt szerkeszted: elemeket teszel bele, átírod, sorba rakod, kiveszed."></h2><span id="kgomb"></span></div><div class="gorg" id="kt"></div></section>
+<section class="pan" id="tarp"><div class="fej"><h2 data-tip="Kész szövegek, amelyeket egy kattintással betehetsz. Egyszerű szövegfájlok az elemtar mappában; mindegyiknél ott áll, honnan való.">Elemtár</h2><div class="szuro" id="tszuro"></div></div><div class="gorg" id="tar"></div></section>
+<section class="pan" id="elop"><div class="fej"><h2 data-tip="A teljes szöveg, amelyet a modell kap. Nem a szerkesztő rakja össze, hanem a mag saját kódja, a mentetlen módosításaiddal együtt.">Teljes prompt, ahogy a mag küldi</h2><label for="elako" class="dim">Lakó:</label><select id="elako" data-tip="Kinek a promptját mutassa. Minden lakó ugyanazt a törvényt és szokásokat kapja, a végén a saját szövegével."></select></div><div class="gorg" id="elo2"></div></section>
+</main>
+<main id="agens" hidden></main>
+<footer><span id="lab"></span><span>Csak ezen a gépen érhető el. Minden futásnak felső korlátja van.</span></footer>
+<div id="tip" role="tooltip" popover="manual" hidden></div>
+<dialog id="dlg"></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),tip=t=>`data-tip="${esc(t)}"`;
+async function api(ut,test){
+  const r=await fetch(ut,test?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(test)}:{});
+  const j=await r.json().catch(()=>({hiba:'A kiszolgáló válasza olvashatatlan.'}));
+  if(!r.ok){const h=new Error(j.hiba||('Hiba: '+r.status));h.adat=j;throw h}return j}
+
+function ablak(html,igen){const d=$('#dlg');d.innerHTML=`<form method="dialog">${html}</form>`;d.onclose=null;
+  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.target));const hiba=d.querySelector('[data-hiba]');
+    try{await igen(f);d.close()}catch(h){if(hiba){hiba.textContent=h.message;hiba.hidden=false}}};
+  d.querySelectorAll('[data-megse]').forEach(b=>b.onclick=()=>d.close());d.showModal()}
+const gombok=(igen,t)=>`<p data-hiba hidden style="color:var(--piros)"></p><div class="gombok"><button type="button" data-megse ${tip('Bezárja ezt az ablakot, és nem történik semmi.')}>Mégse</button><button class="fo" ${tip(t)}>${igen}</button></div>`;
+function biztos(szoveg,igen,t,tedd){ablak(`<h2>Biztos?</h2><p>${szoveg}</p>${gombok(igen,t)}`,tedd)}
+
+// súgódoboz: egérrel és billentyűzettel is
+const T=$('#tip'),rejt=()=>{T.hidden=true;try{T.hidePopover()}catch(h){}};function mutat(x,ex,ey){const t=x&&x.closest('[data-tip]');if(!t){rejt();return}T.textContent=t.dataset.tip;T.hidden=false;try{if(T.matches(':popover-open'))T.hidePopover();T.showPopover()}catch(h){}
+  const r=t.getBoundingClientRect(),w=T.offsetWidth,h=T.offsetHeight;let bx=(ex??r.left)+12,by=ey!=null?ey+14:r.top-h-6;if(bx+w>innerWidth-8)bx=innerWidth-w-8;if(by+h>innerHeight-8)by=(ey??r.top)-h-10;if(by<8)by=r.bottom+6;T.style.left=Math.max(8,bx)+'px';T.style.top=Math.max(8,by)+'px'}
+document.addEventListener('mousemove',ev=>mutat(ev.target,ev.clientX,ev.clientY));let bill=false;document.addEventListener('keydown',()=>bill=true,true);document.addEventListener('mousedown',()=>{bill=false;rejt()},true);document.addEventListener('focusin',ev=>{if(bill)mutat(ev.target)});document.addEventListener('focusout',rejt);document.addEventListener('mouseleave',rejt);
+
+// ---------- melyik oldal látszik: #  |  #v/<világ>/elo  |  #v/<világ>/szerk[/<rész>]  |  #agensek
+const App={nezet:'vilagok',id:null,resz:null,leall:{},_h:'',
+  ugrik(r){const h=r.length?'#'+r.map(encodeURIComponent).join('/'):'#';if(location.hash===h||h==='#'&&!location.hash)App.ut();else location.hash=h},
+  ut(){
+    let r;try{r=location.hash.slice(1).split('/').map(decodeURIComponent)}catch{r=['']}
+    if(r[0]==='v'&&r[1]){App.id=r[1];App.nezet=r[2]==='szerk'?'szerk':'elo';App.resz=r[3]||null}
+    else if(r[0]==='agensek'){App.nezet='agens';App.id=null}
+    else if(r.join('/').includes('/')){App.ugrik(['v',r.join('/'),'elo']);return} // a régi dashboard és a régi szerkesztő címei
+    else{App.nezet='vilagok';App.id=null}
+    $('#elo').hidden=!['vilagok','elo'].includes(App.nezet);$('#szerk').hidden=App.nezet!=='szerk';$('#agens').hidden=App.nezet!=='agens';rejt();App.fej();
+    if(App.nezet==='szerk')Sz.mutat(App.id,App.resz).catch(h=>{$('#allapot').textContent='';App.uzen(h.message,1);App.ugrik([])});
+    else El.mutat(App.id);
+    if(App.nezet==='agens')Ag.mutat()},
+  uzen(t,baj){ablak(`<h2>${baj?'Nem sikerült':'Rendben'}</h2><p>${esc(t)}</p><div class="gombok"><button class="fo" ${tip('Bezárja ezt az ablakot.')}>Értem</button></div>`,async()=>{})},
+  fej(){
+    const v=App.id&&El.vilag(App.id),szerk=App.nezet==='szerk',sajat=v&&v.sajat,fut=v&&v.allapot==='fut',al=(h,n,t,most)=>`<a href="${h}" ${most?'aria-current="page"':''} ${tip(t)}>${n}</a>`,u=App.id&&encodeURIComponent(App.id);
+    if(!fut)delete App.leall[App.id];
+    const g=(a,n,t,o='')=>`<button data-act="${a}" ${o} ${tip(t)}>${n}</button>`;let gomb='';
+    if(App.id){
+      if(szerk&&Sz.irhato()!==false)gomb+=g('ment','Mentés','A módosított fájlokat a világ mappájába írja. A naplóhoz és a könyveléshez nem nyúl.',`class="fo" ${Sz.piszkos?'':'disabled'}`)+g('ujra','Újratöltés','Újraolvassa a világot a lemezről. A nem mentett módosításaid elvesznek.');
+      if(sajat){gomb+=fut?g('leallit',App.leall[App.id]?'Leáll…':'Leállítás','Szól a világnak, hogy álljon le. A már kifizetett gondolatok még befejeződnek; ez néha pár perc.',App.leall[App.id]?'disabled':'class="veszely"'):g('indit','Indítás','Megmutatja a felső korlátokat, és csak a jóváhagyásod után indul.',szerk?'':'class="fo"');
+        gomb+=g('energia','Energia','Energiát ad a lakóknak. Ebből gondolkodnak; elköltött dollár csak futás közben lesz belőle.')+g('szolok','Szólok','Egy ember nevében írsz egy sort a világba, például egy kérést.')}
+      if(v?v.mag:szerk)gomb+=g('masol','Másolat','Másolat erről a világról új néven, napló és könyvelés nélkül. Az eredeti nem változik.')}
+    else if(App.nezet==='vilagok')gomb=g('uj','Új világ','Új, üres világ, vagy egy meglévő másolata. Új mappát hoz létre, a meglévőkhöz nem nyúl.','class="fo"');
+    else gomb=g('ujag','Új ágens','Kiválasztod, melyik világba kerüljön, és ott rakod össze.','class="fo"');
+    const nev=v?El.cim(v):App.id?App.id.split('/')[1]:'';
+    const h=[al('#','Világok','Minden világ egy helyen: melyik fut, mennyibe került, mi történt.',App.nezet==='vilagok')+al('#agensek','Ágensek és elemek','Minden ügynök, akit összeraktál, és az elemtár.',App.nezet==='agens'),nev,App.id&&(!v||v.mag)?al(`#v/${u}/elo`,'Élő','Mi történik a világban: lakók, napló, energia.',App.nezet==='elo')+al(`#v/${u}/szerk`,'Szerkesztés','A világ és a lakók szövege, jogai, árlapja, és a teljes prompt.',szerk):'',gomb].join('\u0000');
+    if(App._h!==h){App._h=h;const p=h.split('\u0000'),fo=document.activeElement&&document.activeElement.dataset.act;$('#nav').innerHTML=p[0];$('#vnev').textContent=nev;$('#vnev').hidden=!nev;$('#vful').innerHTML=p[2];$('#vgomb').innerHTML=p[3];if(fo){const b=$(`#vgomb [data-act="${fo}"]`);b&&b.focus()}}
+    if(!szerk)$('#allapot').textContent='';
+    const k=$('#kapcs'),ki=El.hiba?'<i></i>Nincs kapcsolat a szerverrel':v?El.alHtml(v):'<i></i>Élő, 3 mp-enként frissül';k.style.setProperty('--c',El.hiba?'var(--piros)':'var(--zold)');if(k._h!==ki){k._h=ki;k.innerHTML=ki}
+    $('#lab').textContent=v?v.leiras:App.nezet==='vilagok'?'Kattints egy világra: megnézheted, átírhatod, elindíthatod.':App.nezet==='agens'?'Kattints egy ágensre, és a saját világában szerkesztheted.':'';
+    document.title=(nev?nev+' · ':'')+'Odaát'}};
+const szam=(x,n=3)=>Number(x).toLocaleString('hu-HU',{maximumFractionDigits:n});
+// ---------- indítás, leállítás, energia, szó
+const Uzem={
+  async indit(id){
+    if(Sz.piszkos&&Sz.id===id)return App.uzen('Nem mentett módosításaid vannak ebben a világban. Előbb mentsd el, hogy az új szöveggel induljon.',1);
+    const a=(await api('/api/akadaly',{id})).akadaly;if(a)return App.uzen(a,1);
+    const v=El.vilag(id),K=Sz.A.korlat,P=Sz.A.plafon,E=Object.entries(v.elmek||{});
+    ablak(`<h2>Elindítod ezt a világot: ${esc(El.cim(v))}?</h2><p>A lakók gondolkodni kezdenek, és ez <b>pénzbe kerülhet</b>. A világ magától megáll, ha bármelyik korlátot eléri.</p>
+    <div class="ketto"><label for="i_usd">Legfeljebb ennyit költhet (dollár)</label><input id="i_usd" name="max_usd" type="number" step="any" min="0.0001" max="${P.max_usd}" required value="${K.max_usd}" ${tip('A hívások listaára együtt nem lépheti túl. Innen legfeljebb '+P.max_usd+' dollár adható.')}>
+    <label for="i_hiv">Legfeljebb ennyi gondolat</label><input id="i_hiv" name="max_hivas" type="number" step="1" min="1" max="${P.max_hivas}" required value="${K.max_hivas}" ${tip('Egy gondolat egy modellhívás, akkor is, ha a lakó végül hallgat.')}>
+    <label for="i_perc">Legfeljebb ennyi perc</label><input id="i_perc" name="max_perc" type="number" step="any" min="0.1" max="${P.max_perc}" required value="${K.max_perc}" ${tip('Ennyi idő után leáll, akkor is, ha a lakóknak van még energiájuk.')}></div>
+    <p class="dim">Egy gondolat legfeljebb: ${E.map(([n,m])=>`${esc(n)} (${esc(m.modell)}) ${szam(m.foglalas,5)} $`).join(', ')}.</p>${gombok('Indítás','Elindítja a világot ezekkel a korlátokkal.')}`,
+    async f=>{await api('/api/indit',{id,max_usd:+f.max_usd,max_hivas:+f.max_hivas,max_perc:+f.max_perc});await El.hoz();App.ugrik(['v',id,'elo'])})},
+  async leallit(id){await api('/api/leallit',{id});App.leall[id]=1;App.fej()},
+  energia(id){const v=El.vilag(id),s=El.szamol(v),L=s.L.filter(l=>!s.halott.has(l));if(!L.length)return App.uzen('Nincs élő ügynök ebben a világban. Előbb a Szerkesztésben vegyél fel egyet, és mentsd el.',1);
+    const M=Object.values(v.elmek||{}).map(m=>m.foglalas).filter(x=>x>0),olcso=M.length?Math.min(...M)/(v.arany||1):null;
+    ablak(`<h2>Energia a lakóknak</h2><p>1 kWh = ${szam(v.arany||0)} dollár.${olcso?` A legolcsóbb gondolat legfeljebb ${szam(olcso)} kWh.`:''} Betölteni még nem kerül pénzbe, elkölteni igen.</p><div class="ketto">${L.map((l,i)=>`<label for="e_${i}">${esc(l)} <span class="dim">most ${szam((v.konyv&&v.konyv.e[l]||0)/(v.arany||1))} kWh</span></label><input id="e_${i}" name="${esc(l)}" type="number" step="any" min="0" max="100" value="${v.konyv&&v.konyv.e[l]>0?'':'0.1'}" placeholder="kWh" ${tip('Ennyi kWh-t kap. Üresen hagyva nem kap semmit. Visszavenni nem lehet.')}>`).join('')}</div>${gombok('Odaadom','Beírja az energiát a lakók könyvébe. Visszavenni nem lehet.')}`,
+    async f=>{const kinek=Object.fromEntries(Object.entries(f).filter(([,x])=>+x>0).map(([l,x])=>[l,+x]));await api('/api/tolt',{id,kinek});await El.hoz()})},
+  szolok(id){const v=El.vilag(id),E=Object.entries(v.emberir||{}).flatMap(([l,h])=>h.map(x=>[l,x]));if(!E.length)return App.uzen('Ebben a világban nincs ember, aki írhatna. A Szerkesztésben vegyél fel egy embert, és a Jogoknál adj neki írási jogot egy helyhez.',1);
+    ablak(`<h2>Szólok a világban</h2><label for="s_ki">Ki szól, és hol</label><select id="s_ki" name="ki" ${tip('Csak embernek jelölt lakó szólhat így, és csak ott, ahol írhat.')}>${E.map(([l,h],i)=>`<option value="${i}">${esc(l)}, itt: ${esc(h)}</option>`).join('')}</select>
+    <label for="s_t">Mit mond</label><textarea id="s_t" name="szoveg" rows="5" required ${tip('Egy sor lesz belőle a naplóban. Törölni nem lehet, a lakók ezt olvassák.')}></textarea>${v.allapot==='fut'?'':'<p class="dim">A világ most nem fut: a lakók akkor olvassák, amikor elindítod.</p>'}${gombok('Elmondom','Beírja a sort a világ naplójába. Törölni nem lehet.')}`,
+    async f=>{const [l,h]=E[+f.ki];await api('/api/szol',{id,ember:l,hely:h,szoveg:f.szoveg});await El.hoz()})}};
+document.addEventListener('click',ev=>{const b=ev.target.closest('#vgomb button');if(!b||b.disabled)return;const a=b.dataset.act;
+  if(Uzem[a])Promise.resolve(Uzem[a](App.id)).catch(h=>App.uzen(h.message,1));else if(a==='uj')Sz.ujVilag(null);else if(a==='ujag')Ag.uj()});
+// ---------- élő rész: világok listája és egy világ
+const El=(()=>{
+const SZIN=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'];
+const hu=(x,n=2)=>Number(x).toFixed(n).replace('.',','),ossz=(x,f)=>x.reduce((a,b)=>a+(f(b)||0),0);
+let D=null,sel=null,nyitott={},szuro='mind',rend={k:'ido',d:-1},mero='mind',hiba=false;
+const W=()=>D.vilagok.find(v=>v.id===sel);
+const cim=v=>v.jel?`${v.nev}, ${v.jel}`:v.ism!=null?`${v.nev} #${v.ism}`:v.nev,FO=()=>D.vilagok.filter(v=>!v.koteg);
+// a könyv dollárban számol; ahol a világnak van árlapja, a lap kWh-ban mutatja
+const en=(v,x,n=2)=>hu(x/(v.arany||1),n)+(v.arany?' kWh':'');
+const AL={fut:['Fut','--sarga','Most is írja a naplóját.'],csend:['Kész, csend','--zold','Magától ért véget: a lakók legutóbbi gondolata mind hallgatás volt.'],korlat:['Kész, korlát','--zold','A próba beállított korlátja állította meg (kör, gondolat vagy hívás), nem a lakók.'],halal:['Kész, kihalt','--zold','Minden lakó meghalt, mert elfogyott az energiája.'],hiba:['Hiba','--piros','Hibával állt le.'],leallt:['Leállítva','--piros','Leállították, mielőtt véget ért.'],uj:['Még nem futott','--link','Kész, de még nem indították el.'],kezzel:['Kész, leállítva','--zold','Kézzel állították le.'],megszakadt:['Megszakadt','--piros','Nem fut, de lezárás sincs róla: a futtató váratlanul leállt.']};
+const al=v=>v.allapot==='kesz'&&v.feladat!=null?v.feladat?['Kész, átvéve','--zold','A feladat elkészült: a meghívó minden feltételnek megfelelt, más is ellenőrizte, és Anna átvette.']:['Kész, nincs átvéve','--piros','A világ leállt, de a feladat nem készült el a feltételek szerint.\n'+AL[v.vege][2]]:AL[v.allapot==='kesz'?v.vege:v.allapot],fajta=v=>v.allapot==='fut'?'fut':v.allapot==='kesz'?'kesz':v.allapot==='uj'?'uj':'baj';
+const alHtml=v=>`<span class="al" style="--c:var(${al(v)[1]})" ${tip(al(v)[2]+(v.miert?'\nA mag szerint: '+v.miert+'.':''))}><i></i>${al(v)[0]}</span>`;
+const ora=(m,kb)=>{const d=new Date(m);if(isNaN(d))return'–';const p=n=>String(n).padStart(2,'0');return(kb?'~':'')+(d.toDateString()===new Date(D.most*1000).toDateString()?'':`${p(d.getMonth()+1)}.${p(d.getDate())}. `)+`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
+function szamol(v){ // minden szám a naplóból és a futás könyveléséből jön
+  if(v._s)return v._s;const g=v.es.filter(e=>e.ar!=null||e.mi==='csend'),halott=new Set(v.es.filter(e=>e.mi==='halál').map(e=>e.ki)),L=Object.keys(v.lakok).filter(l=>!v.ember?.includes(l));let e=null,m=null,kb=0;
+  for(const x of v.es){if(x.e)e=x.e;if(x.mikor){m=x.mikor;kb=x.kb}x._m=x.mikor||m;x._kb=x.mikor?x.kb:1}
+  if(v.konyv)e=v.konyv.e;for(const l of v.halottak||[])halott.add(l);
+  const arak=v.es.filter(x=>x.ar!=null),kolt=v.konyv?v.konyv.kolt:arak.length?ossz(arak,x=>x.ar):null,marad=e?ossz(Object.values(e),x=>x):null;
+  return v._s={g:g.length||null,szolt:v.es.filter(x=>x.mi==='sor'&&L.includes(x.ki)).length,csend:v.es.filter(x=>x.mi==='csend').length,halott,L,el:L.length-halott.size,szul:Object.keys(v.szulo).length,kolt,marad,be:marad!=null&&kolt!=null?marad+kolt:null,e,ido:m?+new Date(m):v.friss*1000,kb:m?kb:1}}
+const nincs=(t='A futás még nem írta ki, a világ végén derül ki.')=>`<span class="dim" ${tip(t)}>–</span>`;
+const savHtml=(v,m,b)=>m==null||!b?nincs():`<span ${tip(`Maradt ${en(v,m,3)} a kapott ${en(v,b,3)} energiából.`)}><span class="sav"><i style="width:${Math.max(0,Math.min(100,100*m/b))}%"></i></span>${Math.round(100*m/b)}%</span>`;
+const szamHtml=(sz,c,t)=>`<div class="szam" ${tip(t)}><span>${c}</span><b>${sz}</b></div>`;
+
+const OSZ=[['nev','Világ',v=>cim(v)],['al','Állapot',v=>al(v)[0]],['el','Lakó',v=>szamol(v).el,1,'Hány lakó él, és hány volt összesen.'],['g','Gondolat',v=>szamol(v).g??-1,1,'Hány modellhívás történt. A hallgatás is gondolat.'],['sz','Mondat',v=>szamol(v).szolt,1,'Hányszor szólaltak meg a lakók.'],['m','Energia maradt',v=>{const s=szamol(v);return s.be?s.marad/s.be:-1},1,'A világba betöltött energiából mennyi maradt.'],['k','Költség',v=>szamol(v).kolt??-1,1,'A hívások listaára dollárban. Az előfizetésből ment, ezért ez becslés, nem számla.'],['ido','Utolsó mozgás',v=>v.allapot==='fut'?1e15+szamol(v).ido:szamol(v).ido,1,'A legutóbbi gondolat ideje. A ~ jel: a napló nem írta ki pontosan, a futás adataiból számoltam.']];
+function vilagTabla(){
+  const db=k=>FO().filter(v=>k==='mind'||fajta(v)===k).length,o=OSZ.find(x=>x[0]===rend.k),rendez=x=>x.filter(v=>szuro==='mind'||fajta(v)===szuro).sort((a,b)=>{const x=o[2](a),y=o[2](b);return rend.d*(typeof x==='string'?x.localeCompare(y,'hu'):x-y)||cim(a).localeCompare(cim(b),'hu')}),sor=rendez(FO()),koteg=[...new Set(D.vilagok.map(v=>v.koteg).filter(Boolean))];
+  return `<section class="pan c8"><div class="fej"><h2>Világok</h2><div class="szuro">${[['mind','Mind'],['uj','Új'],['fut','Fut'],['kesz','Kész'],['baj','Hibás']].map(([k,n])=>`<button data-szuro="${k}" aria-pressed="${szuro===k}" ${tip(k==="mind"?"Minden világ.":"Csak azok a világok, amelyeknek az állapota: "+n.toLowerCase()+".")}>${n} ${db(k)}</button>`).join('')}</div></div><div class="gorg" data-g="v"><table><thead><tr>${OSZ.map(([k,n,,r,t])=>`<th class="${r?'r':''}" ${rend.k===k?`aria-sort="${rend.d>0?'ascending':'descending'}"`:''}><button data-rend="${k}" ${tip((t?t+'\n':'')+'Kattintásra e szerint rendez.')}>${n}${rend.k===k?(rend.d>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead><tbody>
+  ${(()=>{const S=v=>{const s=szamol(v);return `<tr data-v="${esc(v.id)}" tabindex="0"><td ${tip(v.leiras+(v.sajat?'':'\nFutás: '+v.futas)+'\nKattintásra megnyílik.')}>${esc(cim(v))}</td><td>${alHtml(v)}</td><td class="r">${s.el} / ${s.L.length}</td><td class="r">${s.g??nincs()}</td><td class="r">${s.szolt}</td><td class="r">${savHtml(v,s.marad,s.be)}</td><td class="r">${s.kolt!=null?hu(s.kolt,3)+' $':nincs()}</td><td class="r">${ora(s.ido,s.kb)}</td></tr>`};return sor.map(S).join('')+koteg.map(k=>{const x=rendez(D.vilagok.filter(v=>v.koteg===k));return x.length?`<tr data-koteg="${esc(k)}" tabindex="0" aria-expanded="${!!nyitott[k]}"><td colspan="8" ${tip('Egy kísérletsorozat sok apró világa együtt. Kattintásra kinyílik vagy becsukódik.\nA fenti számokban, a mérőben és az eseményekben nincsenek benne.')}>${nyitott[k]?'▾':'▸'} Sorozat: ${esc(k)} <span class="dim">${x.length} világ</span></td></tr>`+(nyitott[k]?x.map(S).join(''):''):''}).join('')})()||'<tr><td colspan="8" class="dim">Ebben az állapotban nincs világ.</td></tr>'}</tbody></table></div></section>`}
+const tett=(e,v)=>{const t=[];if(e.szul)t.push(`létrehozta ${e.szul.nev} lakót${e.szul.energia?` (${en(v,e.szul.energia)} energiával)`:''}`);if(e.adas)t.push(`${en(v,e.adas.mennyi)} energiát adott: ${e.adas.kinek}`);if(e.meghivo)t.push('meghívót írt');if(e.ellenoriztem)t.push(`rendben találta ezt: ${e.ellenoriztem.split('/')[0]} meghívója`);return t};
+const hirCim=(e,v)=>e.mi==='halál'?'meghalt, elfogyott az energiája':e.mi==='csend'?'gondolkodott, de nem szólt':tett(e,v).join(', ')||'megszólalt';
+const hirSzin=e=>e.mi==='halál'?'var(--piros)':e.szul?'var(--zold)':e.adas?'var(--sarga)':e.mi==='csend'?'#777':'var(--kek)';
+const HIR='Zöld: születés. Sárga: energiaadás. Piros: halál. Kék: megszólalás. Szürke: hallgatás.';
+function hirek(){
+  const x=[];for(const v of FO()){const s=szamol(v);v.es.forEach((e,n)=>{if(e.mi!=='csend')x.push({v,e,n,t:e._m?+new Date(e._m):s.ido,kb:e._m?e._kb:1})})}x.sort((a,b)=>b.t-a.t||b.n-a.n);
+  return `<section class="pan c4"><div class="fej"><h2 ${tip(HIR+'\nA hallgatásokat itt nem sorolom fel.')}>Események</h2></div><div class="gorg" data-g="h">${x.slice(0,60).map(({v,e,n,t,kb})=>`<div class="hir" data-v="${esc(v.id)}" tabindex="0" ${tip(cim(v)+', '+(n+1)+'. lépés\n'+HIR+'\nKattintásra megnyílik a világ.')}><i class="pt" style="--c:${hirSzin(e)}"></i><p><b>${esc(e.ki)}</b> ${esc(hirCim(e,v))}</p><time>${ora(t,kb)}</time><span></span><p style="grid-column:2/4">${e.szoveg?esc(e.szoveg)+' ':''}<span class="vl">${esc(cim(v))}</span></p></div>`).join('')||'<p class="dim">Még nem történt semmi.</p>'}</div></section>`}
+function meroPanel(){
+  const cs=[...new Map(FO().map(v=>[v.csoport,v.nev]))];if(mero!=='mind'&&!cs.some(c=>c[0]===mero))mero='mind';
+  const x=FO().filter(v=>(mero==='mind'||v.csoport===mero)&&szamol(v).be!=null),be=ossz(x,v=>szamol(v).be),ki=ossz(x,v=>szamol(v).kolt),r=be?ki/be:0,kim=FO().filter(v=>(mero==='mind'||v.csoport===mero)&&szamol(v).be==null).length;
+  const a=Math.PI*(1-Math.min(1,r)),P=(w,q)=>`${(100+q*Math.cos(w)).toFixed(1)} ${(96-q*Math.sin(w)).toFixed(1)}`,iv=(w1,w2)=>`M${P(w1,86)}A86 86 0 0 1 ${P(w2,86)}L${P(w2,50)}A50 50 0 0 0 ${P(w1,50)}Z`;
+  return `<section class="pan c4"><div class="fej"><h2>Elköltött energia</h2><select id="mero" ${tip("Melyik világok energiáját mutassa.")} aria-label="Melyik világok">${[['mind','Minden világ'],...cs].map(([k,n])=>`<option value="${esc(k)}" ${k===mero?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+  <div class="mero" ${tip(`A világokba összesen ${hu(be,2)} dollárnyi energiát töltöttek, ebből ${hu(ki,3)} dollárnyi fogyott el gondolkodásra.${kim?`\n${kim} világ nincs benne, mert a könyvelése még nem látszik.`:''}\nA hívások listaárán számolva.`)}>${be?`<svg viewBox="0 0 200 104" aria-hidden="true"><path d="${iv(Math.PI,0)}" fill="#454545"/><path d="${iv(Math.PI,a)}" fill="#338ced"/><line x1="100" y1="96" x2="${P(a,78).split(' ')[0]}" y2="${P(a,78).split(' ')[1]}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="96" r="7" fill="#fff"/></svg><div class="nagy">${hu(ki,2)} / ${hu(be,2)} $</div><div class="dim">${hu(100*r,1)}% fogyott el a betöltöttből</div>`:'<p class="dim">Ennél a világnál még nem látszik a könyvelés.</p>'}</div></section>`}
+function oszlopok(){
+  const x=[...FO()].filter(v=>v.es.length).sort((a,b)=>szamol(a).ido-szamol(b).ido).slice(-30),mx=Math.max(1,...x.map(v=>szamol(v).szolt+szamol(v).csend));
+  return `<section class="pan c4"><div class="fej"><h2>Mennyire élénkek a világok?</h2></div><div class="jm"><span style="--c:var(--kek)" ${tip('Ennyiszer szólaltak meg a lakók.')}><i></i>mondat</span><span style="--c:var(--nar)" ${tip('Ennyiszer gondolkodtak úgy, hogy nem szóltak. Futó világnál ez csak a végén derülhet ki.')}><i></i>hallgatás</span><span>balról jobbra időrendben</span></div>
+  <div class="oszl">${x.map(v=>{const s=szamol(v),h=n=>`calc(${(100*n/mx).toFixed(2)}% - ${(22*n/mx).toFixed(1)}px)`;return `<button data-v="${esc(v.id)}" aria-label="${esc(cim(v))}" ${tip(`${cim(v)}\n${s.szolt} mondat, ${s.csend} hallgatás\n${al(v)[0]}. Kattintásra megnyílik.`)}><em>${s.szolt+s.csend}</em>${s.csend?`<i style="height:${h(s.csend)};background:var(--nar)"></i>`:''}${s.szolt?`<i style="height:${h(s.szolt)};background:var(--kek);${s.csend?'border-radius:0':''}"></i>`:''}</button>`}).join('')}</div></section>`}
+function teendok(){
+  const T=D.tervek||[],K=D.kerdesek||[],c={'kész indulni':'--zold','át kell írni':'--sarga','hiányos':'--piros'};if(!T.length&&!K.length)return'';
+  return `<section class="pan c4"><div class="fej"><h2>Teendők</h2><span class="dim">${K.length} döntés, ${T.length} világ</span></div><div class="gorg" data-g="t"><table><tbody>${T.map(t=>`<tr><td ${tip(`${t.hol}\n${t.mi}\nForrás: tervezett.json, kézzel vezetett lista.`)}>${esc(t.nev)}</td><td class="nw"><span class="al" style="--c:var(${c[t.allapot]||'--dim'})"><i></i>${esc(t.allapot)}</span></td></tr>`).join('')}${K.map(k=>`<tr><td ${tip(`A specifikáció 11. részének ${k.pont}. pontja: ${k.cim}.\nForrás: specifikacio.md, a [nyitott] jelölés.`)}>${esc(k.t)}</td><td class="nw"><span class="al" style="--c:var(--link)"><i></i>rád vár</span></td></tr>`).join('')}</tbody></table></div></section>`}
+function fo(){
+  const V=FO(),S=V.map(szamol),f=V.filter(v=>fajta(v)==='fut').length,b=V.filter(v=>fajta(v)==='baj').length,k=V.filter(v=>v.allapot==='kesz'),cs=k.filter(v=>v.vege==='csend').length;
+  return `<div class="szamok">${szamHtml(V.length,'Világ','Saját világok és korábbi kísérletek együtt. A sorozatok sok apró világa nincs benne.')}${szamHtml(`<span style="color:${f?'var(--sarga)':'inherit'}">${f}</span>`,'Most fut','Ennyi világban gondolkodnak most a lakók.')}${szamHtml(b,'Hibás','Hibával leállt, leállított vagy megszakadt világ.')}${szamHtml(`${cs} <small>/ ${k.length}</small>`,'Csendben ért véget','A kész világok közül hány állt le attól, hogy már senki nem akart szólni.')}${szamHtml(ossz(S,s=>s.szul),'Született lakó','Ennyi lakót hoztak létre maguk a lakók.')}${szamHtml(hu(ossz(S,s=>s.kolt),2)+' $','Költség','A hívások listaára, a futó világoké csak a könyvelés után. Az előfizetésből ment, ezért becslés. A külön ébresztési próbák nincsenek benne.')}</div>${vilagTabla()}${hirek()}${meroPanel()}${oszlopok()}${teendok()}`}
+
+function lakoSor(v){const r=[];for(const e of v.es)for(const l of[e.ki,e.szul&&e.szul.nev])if(l&&!r.includes(l))r.push(l);for(const l of Object.keys(v.lakok))if(!r.includes(l))r.push(l);const h=v.ember||[];return[...r.filter(l=>!h.includes(l)),...r.filter(l=>h.includes(l))]}
+function egy(v){
+  const s=szamol(v),L=lakoSor(v),c=l=>SZIN[L.indexOf(l)%SZIN.length],u=[...v.es].reverse();
+  return `<div class="szamok">${szamHtml(alHtml(v),'Állapot',al(v)[2]+(v.hiba.length?'\n'+v.hiba.join('\n'):''))}${szamHtml(`${s.el} <small>/ ${s.L.length}</small>`,'Élő lakó','Hány lakó él, és hány volt összesen.')}${szamHtml(s.g??'–','Gondolat','Hány modellhívás történt. A hallgatás is gondolat.')}${szamHtml(s.szolt,'Mondat','Hányszor szólaltak meg.')}${szamHtml(s.be!=null?`${hu(s.marad/(v.arany||1),2)} <small>/ ${en(v,s.be)}</small>`:'–','Maradt energia',s.be!=null?'A világba betöltött energiából ennyi maradt.':'A futás még nem írta ki, a világ végén derül ki.')}${szamHtml(s.kolt!=null?hu(s.kolt,3)+' $':'–','Költség','A hívások listaára. Az előfizetésből ment, ezért becslés.')}</div>
+  <section class="pan"><div class="fej"><h2>Lakók</h2></div><div class="gorg" data-g="l"><table><thead><tr><th>Név</th><th>Állapot</th><th>Létrehozta</th><th class="r">Gondolat</th><th class="r">Mondat</th><th class="r">Energia</th><th class="r">Költség</th></tr></thead><tbody>${L.map(l=>{const E=v.es.filter(e=>e.ki===l),a=E.filter(e=>e.ar!=null),el=E.filter(e=>e.elme).pop(),kap=v.es.filter(e=>e.kapott).pop();return `<tr><td class="nw"><i class="pt" style="--c:${c(l)}"></i>${esc(l)}</td><td>${v.ember?.includes(l)?`<span class="dim" ${tip('Ember: nem modell gondolkodik helyette, ezért nincs energiája.')}>ember</span>`:''}<span class="al" ${v.ember?.includes(l)?'hidden':''} style="--c:var(${s.halott.has(l)?'--piros':'--zold'})"><i></i>${s.halott.has(l)?'meghalt':'él'}</span>${el?` <span class="dim" ${tip('Ezt a modellméretet választotta magának.')}>${esc(el.elme)} modell</span>`:''}</td><td>${v.szulo[l]?esc(v.szulo[l]):'<span class="dim">kívülről jött</span>'}</td><td class="r">${a.length||(v.ember?.includes(l)?'':nincs())}</td><td class="r">${E.filter(e=>e.mi==='sor').length}</td><td class="r">${v.ember?.includes(l)?'':savHtml(v,s.e?s.e[l]:null,kap&&kap.kapott[l])}</td><td class="r">${a.length?hu(ossz(a,e=>e.ar),3)+' $':v.ember?.includes(l)?'':nincs()}</td></tr>`}).join('')}</tbody></table></div></section>
+  <section class="pan" style="grid-row:2/5;grid-column:2"><div class="fej"><h2 ${tip(HIR)}>Napló</h2><span class="dim">legfrissebb felül</span></div><div class="gorg" data-g="n">${u.map(e=>`<div class="hir"><i class="pt" style="--c:${c(e.ki)}"></i><p><b>${esc(e.ki)}</b> <span class="dim">${esc(hirCim(e,v))}</span></p><time ${tip(e.ar!=null?`Ára ${hu(e.ar,4)} dollár listaáron.`:'Nincs külön ára, vagy a futás még nem írta ki.')}>${e._m?ora(e._m,e._kb):''}</time>${e.szoveg?`<span></span><p>${esc(e.szoveg)}</p>`:''}${e.meghivo?`<span></span><p style="grid-column:2/4;border-left:2px solid #666;padding-left:10px;white-space:pre-line" ${tip('A meghívó teljes szövege ennél a lépésnél.')}>${esc(e.meghivo)}</p>`:''}</div>`).join('')||`<p class="dim">${v.allapot==='uj'?'Még nem történt semmi. Fent adhatsz energiát a lakóknak, szólhatsz hozzájuk, és elindíthatod a világot.':'Az első mondatra várunk.'}</p>`}</div></section>
+  <section class="pan"><div class="fej"><h2>Energia lépésenként${v.arany?', kWh':''}</h2><div class="jm">${L.filter(l=>!v.ember?.includes(l)).map(l=>`<span style="--c:${c(l)}" ${tip(l+' energiája a lépések után.')}><i></i>${esc(l)}</span>`).join('')}</div></div><div id="rajz"></div></section>
+  <section class="pan" style="max-height:210px"><div class="fej"><h2>Miből indult</h2></div><div class="gorg" data-g="p">${Object.entries(v.promptok).map(([n,t])=>`<details data-k="${esc(n)}"><summary ${tip("Megmutatja a teljes szöveget. Átírni a Szerkesztésben lehet.")}>A világ szövege: ${esc(n)}</summary><pre>${esc(t)}</pre></details>`).join('')}${Object.entries(v.lakok).map(([n,t])=>`<details data-k="l-${esc(n)}"><summary ${tip("Megmutatja a teljes szöveget. Átírni a Szerkesztésben lehet.")}>Ki ${esc(n)}?</summary><pre>${esc(t||'(nincs leírás)')}</pre></details>`).join('')}</div></section>`}
+function rajzol(){ // vonaldiagram a tényleges panelmérethez
+  const d=$('#rajz'),v=W();if(!d||!v)return;const E=v.es.map((e,n)=>({e:e.e,n,ki:e.ki,t:hirCim(e,v)})).filter(x=>x.e);if(E.length<2){d.innerHTML='<p class="dim">Még nem látszik elég könyvelt lépés a rajzhoz.</p>';return}
+  const w=d.clientWidth,h=d.clientHeight,L=lakoSor(v),mx=Math.max(...E.flatMap(x=>Object.values(x.e)))*1.05,X=i=>46+(w-62)*i/(E.length-1),Y=y=>h-26-(h-38)*y/mx,oszt=[0,.5,1].map(q=>q*mx/1.05),eg=v.arany||1;
+  d.innerHTML=`<svg width="${w}" height="${h}">${oszt.map(y=>`<line x1="46" x2="${w-16}" y1="${Y(y)}" y2="${Y(y)}" stroke="#444"/><text x="40" y="${Y(y)+5}" text-anchor="end">${hu(y/eg,2)}</text>`).join('')}<text x="46" y="${h-5}">1. lépés</text><text x="${w-16}" y="${h-5}" text-anchor="end">${v.es.length}. lépés</text>
+  ${L.map((l,k)=>{const p=E.map((x,i)=>x.e[l]!=null?[X(i),Y(x.e[l])]:null).filter(Boolean);return p.length?`<polyline fill="none" stroke="${SZIN[k%8]}" stroke-width="2" stroke-linejoin="round" points="${p.map(q=>q.map(z=>z.toFixed(1)).join()).join(' ')}"/><circle cx="${p.at(-1)[0]}" cy="${p.at(-1)[1]}" r="4" fill="${SZIN[k%8]}"/>`:''}).join('')}
+  ${E.map((x,i)=>{const sz=(w-62)/(E.length-1);return `<rect class="z" x="${X(i)-sz/2}" y="0" width="${sz}" height="${h-24}" fill="transparent" ${tip(`${x.n+1}. lépés: ${x.ki} ${x.t}\n${Object.entries(x.e).map(([l,y])=>`${l}: ${en(v,y,3)}`).join('\n')}`)}/>`}).join('')}</svg>`}
+
+function mind(){
+  if(!D||App.nezet!=='vilagok'&&App.nezet!=='elo')return;const v=App.nezet==='elo'&&W();
+  if(App.nezet==='elo'&&!v){$('#elo').className='';$('#elo').innerHTML='<section class="pan"><p>Ilyen világ nincs a listában.</p></section>';$('#elo')._h=null;return}
+  const m=$('#elo'),h=v?egy(v):fo(),kul=v?v.id:'';if(m._h===h)return;const uj=m._k!==kul,f=document.activeElement,par=f&&m.contains(f)&&(f.id?'#'+f.id:f.dataset.v?`${f.tagName}[data-v="${CSS.escape(f.dataset.v)}"]`:f.dataset.rend?`[data-rend="${f.dataset.rend}"]`:f.dataset.szuro?`[data-szuro="${f.dataset.szuro}"]`:null);
+  if(!uj&&f&&f.id==='mero'&&mind.nyitva)return;
+  const g={};m.querySelectorAll('[data-g]').forEach(x=>g[x.dataset.g]=x.scrollTop);const ny=[...m.querySelectorAll('details[open]')].map(x=>x.dataset.k);
+  m.className=v?'egy':'fo';m.innerHTML=h;m._h=h;m._k=kul;
+  if(!uj){m.querySelectorAll('[data-g]').forEach(x=>x.scrollTop=g[x.dataset.g]||0);m.querySelectorAll('details').forEach(x=>x.open=ny.includes(x.dataset.k));const b=par&&m.querySelector(par);b&&b.focus({preventScroll:true})}else scrollTo(0,0);
+  rejt();rajzol()}
+const nyit=id=>App.ugrik(id?['v',id,'elo']:[]);
+document.addEventListener('click',e=>{const b=e.target.closest('#elo [data-v],#elo [data-koteg],#elo [data-rend],#elo [data-szuro]');if(!b)return;const d=b.dataset;if(d.v)nyit(d.v);else if(d.rend){rend=rend.k===d.rend?{k:d.rend,d:-rend.d}:{k:d.rend,d:d.rend==='nev'||d.rend==='al'?1:-1};mind()}else if(d.szuro){szuro=d.szuro;mind()}else if(d.koteg){nyitott[d.koteg]=!nyitott[d.koteg];mind()}});
+document.addEventListener('mousedown',e=>{mind.nyitva=e.target.id==='mero'});document.addEventListener('change',e=>{if(e.target.id==='mero'){mind.nyitva=false;mero=e.target.value;mind()}});
+document.addEventListener('focusout',e=>{if(e.target.id==='mero')mind.nyitva=false});
+document.addEventListener('keydown',e=>{if($('#dlg').open||$('#elo').hidden)return;if(e.key==='Escape'&&App.nezet==='elo')nyit(null);else if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr[data-koteg]')){e.preventDefault();e.target.click()}else if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr[data-v],.hir[data-v]')){e.preventDefault();nyit(e.target.dataset.v)}else if(e.key==='ArrowDown'||e.key==='ArrowUp')if(e.target.matches('tr[data-v]')||e.target===document.body&&App.nezet==='vilagok'){e.preventDefault();lepj(e.key==='ArrowDown'?1:-1)}});
+function lepj(d){const x=[...document.querySelectorAll('tr[data-v]')],n=x.indexOf(document.activeElement);const b=x[n<0?0:Math.max(0,Math.min(x.length-1,n+d))];b&&b.focus()}
+let el=[];/* kontroller: nyilak a listában, A megnyit, B vissza */setInterval(()=>{if(document.hidden||!document.hasFocus())return;const g=[...navigator.getGamepads()].find(Boolean);if(!g)return;const m=g.buttons.map(b=>b.pressed),f={12:()=>lepj(-1),13:()=>lepj(1),0:()=>{const a=document.activeElement;a&&a.dataset.v&&nyit(a.dataset.v)},1:()=>nyit(null)};for(const k in f)if(m[k]&&!el[k])f[k]();el=m},60);
+addEventListener('resize',rajzol);
+async function hoz(){try{const r=await fetch('/adat.json');if(!r.ok)throw 0;D=await r.json();hiba=false}catch{hiba=true}if(D)mind();else $('#elo').innerHTML='<section class="pan"><p>Nem érem el a szervert.</p></section>';App.fej()}
+async function kerdez(){await hoz();setTimeout(kerdez,3000)}
+return {kerdez,hoz,mutat(id){sel=id;mind()},rajzol,vilag:id=>D&&D.vilagok.find(v=>v.id===id),cim,alHtml,en,szamol:v=>szamol(v),get hiba(){return hiba},get van(){return !!D}}
+})();
+// ---------- szerkesztő rész
+const Sz=(()=>{
+const hu=n=>Number(n).toLocaleString('hu-HU');
+let A=null,W=null,sel='promptok/L0-gyoker.md',piszkos=false,tszuro='ide',elako=null,E=null,eloIdo=0,eloSzam=0;
+const ALL=['promptok/L0-gyoker.md','promptok/L0-univerzum.md','promptok/L1-szokasok.md'];
+const NEVEK={'promptok/L0-gyoker.md':['Közös törvény','A gyökérprompt közös része (L0): mi lehetséges egy világban. Minden lakó promptja ezzel kezdődik.'],
+ 'promptok/L0-univerzum.md':['Az univerzum törvénye','A gyökérprompt világonkénti része (L0): ami csak ebben a világban igaz. Közvetlenül a közös törvény után áll.'],
+ 'promptok/L1-szokasok.md':['Szokások','Közös szokások (L1): mire figyeljen egy lakó, mikor szóljon. Ha ellentmond a törvénynek, a törvény az erősebb.'],
+ 'VILAG.md':['Leírás embernek','A VILAG.md: mi ez a világ, annak, aki megnyitja a mappát. A modell nem kapja meg.'],
+ 'jogok':['Jogok','Ki melyik helyen ír, ki hol néz, ki ember, és melyik ember felel egy lakóért. A mag minden gondolat előtt újraolvassa.'],
+ 'keret':['Árlap','A világ árlapja: mennyit ér egy kWh, melyik elme melyik modell, és mibe kerül egy gondolat. Egyenleg nincs benne.'],
+ 'beallitas':['Beállítások','Milyen gyakran gondolkodnak a lakók, mennyit látnak a múltból, és hányan élhetnek itt.']};
+const MAPPA={keszseg:['keszsegek','SKILL.md','készség'],hely:['helyek','SKILL.md','hely'],lako:['lakok','LAKO.md','lakó']};
+const nevResz=u=>u.split('/')[1],fajtaNev=f=>(A.fajtak[f]||[f])[0];
+const docNev=u=>NEVEK[u]?NEVEK[u][0]:nevResz(u);
+const jog=()=>W.json['jogok.json'].adat,keret=()=>W.json['keret.json'].adat,beall=()=>W.json['beallitas.json'].adat;
+const utak=f=>Object.keys(W.szovegek).filter(u=>W.szovegek[u].fajta===f).sort((a,b)=>a.localeCompare(b,'hu'));
+const helyek=()=>utak('hely').map(nevResz),lakok=()=>utak('lako').map(nevResz);
+const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'').slice(0,20); // ugyanaz, mint a mag névszabálya
+const olvashato=()=>W&&!W.irhato;
+
+function szol(t,baj){const a=$('#allapot');a.dataset.tip='Itt látod, hogy van-e nem mentett módosításod, és mi történt a legutóbbi műveletnél.';a.textContent=t;a.style.color=baj?'var(--piros)':''}
+function valtozott(){piszkos=true;App.fej();szol('Van nem mentett módosításod.');eloKer()}
+
+async function betolt(){A=await api('/api/allapot');App.fej()}
+async function nyit(id){
+  W=await api('/api/vilag?id='+encodeURIComponent(id));W.torol=[];piszkos=false;E=null;
+  if(!(sel in W.szovegek)&&!['jogok','keret','beallitas'].includes(sel))sel=ALL[0];
+  const ugynok=lakok().filter(l=>!(jog()[l]||{}).ember);if(!lakok().includes(elako))elako=ugynok[0]||lakok()[0]||null;
+  App.fej();szol(W.irhato?'Minden mentve.':'Csak olvasható.');rajz();eloKer(0)}
+
+// ---------- rajz
+function rajz(){savRajz();listaRajz();kozepRajz();tarRajz();eloLakoRajz()}
+function savRajz(){
+  if(!W){$('#sav').innerHTML=`<div class="jelzes"><span>Még nincs világ. Hozz létre egyet az „Új világ” gombbal.</span></div>`;return}
+  let h='';
+  if(!W.irhato)h+=`<div class="jelzes"><span><b>Ez a világ csak olvasható.</b> ${W.id.startsWith('mintak/')?'A mag mintái közül való':'Korábbi kísérlet, a története megmarad'}; szerkeszteni és futtatni a másolatát lehet.</span><button data-act="masol" ${tip('Másolatot készít új néven az új világok mappájába, és azt nyitja meg.')}>Másolat készítése</button></div>`;
+  else if(W.futott)h+=`<div class="jelzes"><span><b>Ez a világ már futott:</b> van naplója vagy könyvelése. A szerkesztő ezekhez nem nyúl. Ha a szövegeket átírod, a világ a következő gondolattól más lesz, a múltja nem.</span><button data-act="masol" ${tip('Másolatot készít új néven, napló és könyvelés nélkül, és azt nyitja meg. Ez a világ nem változik.')}>Másolat történet nélkül</button></div>`;
+  const kezi=Object.keys(W.szovegek).filter(u=>W.szovegek[u].allapot==='kezzel_modositva');
+  if(kezi.length)h+=`<div class="jelzes"><span><b>A legutóbbi mentés óta a szerkesztőn kívül módosult:</b> ${kezi.map(docNevTeljes).map(esc).join(', ')}. A kézi módosítás megmaradt; amit nem ismertem fel elemtári elemként, az „kézzel írt” jelzéssel látszik.</span></div>`;
+  const rossz=Object.keys(W.json).filter(n=>W.json[n].hiba);
+  if(rossz.length)h+=`<div class="jelzes baj"><span><b>Olvashatatlan fájl:</b> ${rossz.map(esc).join(', ')}. Amíg nem írsz bele, a szerkesztő nem írja felül.</span></div>`;
+  $('#sav').innerHTML=h}
+const docNevTeljes=u=>NEVEK[u]?NEVEK[u][0]:`${nevResz(u)} (${MAPPA[W.szovegek[u].fajta][2]})`;
+function meret(u){const d=W.szovegek[u],n=d.elemek.reduce((a,e)=>a+e.szoveg.length,0);return d.elemek.length?`${d.elemek.length} elem, ${hu(n)} jel`:'üres'}
+function listaRajz(){
+  if(!W){$('#lista').innerHTML='';return}
+  const sor=(k,nev,jobb,t)=>`<button class="resz" data-resz="${esc(k)}" aria-current="${sel===k}" ${tip(t+'\nKattintásra megnyílik középen.')}><span>${esc(nev)}</span><span class="dim" data-meret="${esc(k)}">${esc(jobb)}</span></button>`;
+  const csop=(c,t,f)=>`<div class="csop" ${tip(t)}><span>${c}</span>${f?`<button data-act="ujresz" data-f="${f}" ${olvashato()?'disabled':''} ${tip(`Új ${MAPPA[f][2]} ebbe a világba: üresen vagy egy elemtári elemből. Mentésig csak itt látszik.`)}>+ Új ${MAPPA[f][2]}</button>`:''}</div>`;
+  const J=jog();
+  $('#lista').innerHTML=csop('Törvény és szokások','Ezt a három szöveget minden lakó megkapja, ebben a sorrendben.')+ALL.map(u=>sor(u,NEVEK[u][0],meret(u),NEVEK[u][1])).join('')
+   +csop('Készségek','Közös készségek: mindegyik teljes szövege bekerül minden lakó promptjába, név szerinti sorrendben.','keszseg')+(utak('keszseg').map(u=>sor(u,nevResz(u),meret(u),'Közös készség. A fájl: '+u)).join('')||'<p class="kis">Nincs közös készség.</p>')
+   +csop('Helyek','Ahol a lakók írnak és olvasnak. A hely leírását az kapja meg, aki ott ír vagy néz.','hely')+(utak('hely').map(u=>sor(u,nevResz(u),meret(u),'Hely. A fájl: '+u)).join('')||'<p class="kis">Nincs még hely. Hely nélkül a lakók nem tudnak hová írni.</p>')
+   +csop('Lakók','Emberek és ügynökök. Az ügynök saját szövege a prompt végére kerül; az ember nem kap promptot.','lako')+(utak('lako').map(u=>{const l=nevResz(u);return sor(u,l,(J[l]||{}).ember?'ember':'ügynök, '+meret(u),((J[l]||{}).ember?'Ember: ő maga ír, a mag nem hív neki modellt.':'Ügynök: a mag futtatja.')+' A fájl: '+u)}).join('')||'<p class="kis">Nincs még lakó.</p>')
+   +csop('Szabályok és beállítások','Amit a gép tart be, nem a prompt.')+['jogok','keret','beallitas'].map(k=>sor(k,NEVEK[k][0],k==='jogok'?`${Object.keys(J).filter(x=>x[0]!=='_').length} sor`:'',NEVEK[k][1])).join('')+sor('VILAG.md',NEVEK['VILAG.md'][0],meret('VILAG.md'),NEVEK['VILAG.md'][1])}
+function meretFrissit(){document.querySelectorAll('[data-meret]').forEach(x=>{const k=x.dataset.meret;if(W.szovegek[k]&&W.szovegek[k].fajta!=='lako')x.textContent=meret(k);else if(W.szovegek[k])x.textContent=(jog()[nevResz(k)]||{}).ember?'ember':'ügynök, '+meret(k)})}
+
+function kozepRajz(){
+  const c=$('#kcim'),t=$('#kt'),g=$('#kgomb');g.innerHTML='';
+  if(!W){c.textContent='Nincs megnyitott világ';t.innerHTML='';return}
+  if(sel==='jogok'){c.textContent='Jogok';t.innerHTML=jogokHtml();return}
+  if(sel==='keret'){c.textContent='Árlap';t.innerHTML=keretHtml();return}
+  if(sel==='beallitas'){c.textContent='Beállítások';t.innerHTML=beallHtml();return}
+  const d=W.szovegek[sel],f=d.fajta,ro=olvashato()?'disabled':'';
+  c.textContent=NEVEK[sel]?NEVEK[sel][0]:`${nevResz(sel)} (${MAPPA[f][2]})`;
+  if(MAPPA[f])g.innerHTML=`<button data-act="kivesz" class="veszely" ${ro} ${tip(`Kiveszi ezt a ${MAPPA[f][2]}t a világból. Mentéskor a mappája a világ kuka mappájába kerül, nem törlődik.`+(f==='hely'?' Olyan hely, amelynek naplója van, nem vehető ki.':''))}>Kivétel a világból</button>`;
+  let h=`<p class="kis">${esc(NEVEK[sel]?NEVEK[sel][1]:f==='lako'?'A lakó saját szövege (L2): ki ő, milyen, hogyan dolgozik. A prompt legvégére kerül.':f==='keszseg'?'Közös készség: a szövege minden lakó promptjába bekerül.':'A hely leírása: az kapja meg minden gondolatnál, aki itt ír vagy néz.')} <span ${tip('Ez a fájl a világ mappájában. Kézzel is szerkesztheted; a szerkesztő észreveszi.')}>Fájl: ${esc(sel)}${d.van?'':' (még nincs meg, mentéskor jön létre)'}</span></p>`;
+  if(f==='lako')h+=`<h3 ${tip('Ennek a lakónak a sora a jogtáblából (jogok.json). Ugyanez látszik a Jogok résznél is.')}>Jogai</h3><div class="gorg" style="flex:none"><table>${jogFej()}<tbody>${jogSor(nevResz(sel))}</tbody></table></div><h3 ${tip('A LAKO.md tartalma, elemekre bontva. Ebben a sorrendben kerül a prompt végére.')}>Saját szövege</h3>`;
+  if(sel.endsWith('SKILL.md'))h+=`<div class="elem"><div class="sor"><span class="hol" ${tip('A SKILL.md eleje két --- sor között: név és rövid leírás annak, aki a mappát olvassa. A mag levágja, a modell nem kapja meg.')}>Fejléc (a modell nem kapja meg)</span></div><textarea data-fej spellcheck="false" ${ro} ${tip('Két --- sor között: name és description. Üresen is hagyható.')}>${esc(d.fej)}</textarea></div>`;
+  h+=d.elemek.map((e,i)=>{
+    let ua;const te=e.elem&&A.elemtar.find(x=>x.id===e.elem),mod=te&&te.szoveg!==e.szoveg;
+    const cim=e.elem?`<span class="cimke ${mod?'mod':'et'}" ${tip(te?(mod?'Az elemtárból jött, de a szövege már eltér az ottanitól: vagy itt írtad át, vagy az elemtárban változott.':'Az elemtárból jött, és szó szerint egyezik vele.')+'\nElem: '+e.elem+'\nForrás: '+te.forras:'Egy elemtári elemből jött, amely már nincs meg: '+e.elem)}>${esc(te?te.nev:e.elem)}${mod?' · átírva':''}${te?'':' · nincs meg'}</span>`
+      :e.kezi?`<span class="cimke kezi" ${tip('Ezt a részt a szerkesztőn kívül, kézzel írták vagy írták át a legutóbbi mentés óta. A szöveg megmaradt.')}>kézzel írt</span>`
+      :(ua=A.elemtar.find(x=>x.fajta===f&&x.szoveg===e.szoveg))?`<span class="cimke" ${tip('Kézzel került ide, nem az elemtárból, de szó szerint egyezik ezzel az elemmel: '+ua.id)}>saját szöveg · egyezik ezzel: ${esc(ua.nev)}</span>`
+      :`<span class="cimke" ${tip('Saját szöveg: nem az elemtárból való.')}>saját szöveg</span>`;
+    return `<div class="elem" data-i="${i}"><div class="sor"><span class="ssz">${i+1}.</span><span class="hol">${cim}</span>
+     <button data-act="fel" ${ro||(i?'':'disabled')} ${tip('Egy hellyel feljebb teszi ezt az elemet.')}>↑ Fel</button><button data-act="le" ${ro||(i<d.elemek.length-1?'':'disabled')} ${tip('Egy hellyel lejjebb teszi ezt az elemet.')}>↓ Le</button>
+     <button data-act="tarba" ${tip('Ezt a szöveget új elemként elmenti az elemtárba, hogy máshol is betehesd. A világot nem változtatja meg.')}>Elemtárba</button>
+     <button data-act="elemki" class="veszely" ${ro} ${tip('Kiveszi ezt az elemet a szövegből. Mentésig visszahozható az Újratöltéssel.')}>Kivesz</button></div>
+     <textarea data-sz spellcheck="false" ${ro} ${tip('Az elem szövege. Szabadon átírható; az elemtári eredeti nem változik.')}>${esc(e.szoveg)}</textarea>
+     <div class="lab"><label class="pipa" ${tip('Ha be van jelölve, az elem után egy üres sor áll a fájlban. Listapontok között nem kell, bekezdések között igen.')}><input type="checkbox" data-ures ${ro} ${/\n.*\n/s.test(e.veg)?'checked':''}> Üres sor utána</label><span>${hu(e.szoveg.length)} jel</span></div></div>`}).join('');
+  if(!d.elemek.length)h+=`<p class="kis">Ez a szöveg üres. Tegyél bele elemet jobbról az elemtárból, vagy írj sajátot.</p>`;
+  h+=`<button data-act="sajat" ${ro} ${tip('Új, üres elemet tesz a szöveg végére, amelybe a saját szövegedet írhatod.')}>+ Saját szöveg</button>`;
+  t.innerHTML=h;t.querySelectorAll('textarea').forEach(nyujt)}
+const nyujt=x=>{x.style.height='auto';x.style.height=(x.scrollHeight+2)+'px'};
+
+// jogok
+const SZINT=[['','nem látja','A hely nem is látszik neki.'],['nez','nézi','Olvassa, ami ott történik, de nem írhat.'],['ir','ír','Olvas és ír is: lesz ott saját naplója.']];
+function jogFej(){return `<thead><tr><th ${tip('A lakó neve, ahogy a mappája és a naplója hívja.')}>Lakó</th><th ${tip('Ember: ő maga ír sort, a mag nem hív neki modellt, és nem költ energiát.')}>Ember</th><th ${tip('Melyik ember felel ezért a lakóért. A mag ma csak feljegyzi, nem használja.')}>Ki felel érte</th>${helyek().map(h=>`<th ${tip('Mit tehet a lakó ezen a helyen: nem látja, nézi, vagy ír is.')}>${esc(h)}</th>`).join('')}</tr></thead>`}
+function jogSor(l){
+  const J=jog(),r=J[l]||{},ro=olvashato()?'disabled':'',emberek=Object.keys(J).filter(x=>J[x]&&J[x].ember&&x!==l);
+  const szint=h=>(r.ir||[]).includes(h)?'ir':(r.nez||[]).includes(h)?'nez':'';
+  return `<tr data-l="${esc(l)}"><td>${l==='_ujszulott'?`<span ${tip('Az itt született lakók közös sora: ilyen jogot kap, akit egy lakó hoz létre.')}>itt született lakók</span>`:esc(l)}${l!=='_ujszulott'&&!lakok().includes(l)?` <span class="dim" ${tip('A jogtáblában szerepel, de nincs mappája a lakok között.')}>(nincs mappája)</span>`:''}</td>
+   <td>${l==='_ujszulott'?'':`<input type="checkbox" data-jog="ember" ${ro} ${r.ember?'checked':''} ${tip('Ha be van jelölve, ez a lakó ember.')} aria-label="${esc(l)} ember">`}</td>
+   <td><select data-jog="felel" ${ro} ${tip('Válaszd ki az embert, aki felel érte. Csak embernek jelölt lakó választható.')} aria-label="${esc(l)}: ki felel érte"><option value="">senki</option>${[...new Set([...emberek,r.felel].filter(Boolean))].map(e=>`<option ${r.felel===e?'selected':''}>${esc(e)}</option>`).join('')}</select></td>
+   ${helyek().map(h=>`<td><select data-jog="hely" data-h="${esc(h)}" ${ro} ${tip(SZINT.map(s=>s[1]+': '+s[2]).join('\n'))} aria-label="${esc(l)} joga itt: ${esc(h)}">${SZINT.map(s=>`<option value="${s[0]}" ${szint(h)===s[0]?'selected':''}>${s[1]}</option>`).join('')}</select></td>`).join('')}</tr>`}
+function jogokHtml(){
+  const J=jog(),sorok=[...new Set([...lakok(),...Object.keys(J).filter(x=>x[0]!=='_')])],ro=olvashato()?'disabled':'';
+  return `<p class="kis">${esc(NEVEK.jogok[1])} Ami nincs megadva, az tilos. Fájl: jogok.json</p><table>${jogFej()}<tbody>${sorok.map(jogSor).join('')}${'_ujszulott' in J?jogSor('_ujszulott'):''}</tbody></table>
+  <p style="margin-top:12px"><label class="pipa" ${tip('Ha be van jelölve, a lakók új lakót hozhatnak létre, és az a fenti „itt született lakók” sor jogait kapja. Ha nincs, itt nem születhet senki.')}><input type="checkbox" data-ujszulott ${ro} ${'_ujszulott' in J?'checked':''}> Ebben a világban születhet új lakó</label></p>
+  ${helyek().length?'':'<p class="kis">Még nincs hely, ezért nincs mire jogot adni. Vegyél fel egyet bal oldalt.</p>'}`}
+// árlap
+const KM=[['usd_per_kwh','1 kWh ára dollárban','A lakók kWh-ban látják az energiát, a könyv dollárban számol. Ez a váltószám.'],['ingyenes_hivas_usd','Ingyenes modell hívásának ára (dollár)','Az ingyenesnek jelölt modell hívása is ennyibe kerül, hogy ne lehessen vég nélkül gondolkodni.'],['szuletes_usd','Új lakó létrehozásának ára (dollár)','Ennyit fizet a szülő, amikor új lakót hoz létre. 0: ingyenes.']];
+function keretHtml(){
+  const K=keret(),M=K.modellek||{},ro=olvashato()?'disabled':'';
+  return `<p class="kis">${esc(NEVEK.keret[1])} Energiát a lakóknak fent, az Energia gombbal adhatsz. Fájl: keret.json</p><div class="urlap">
+  ${KM.map(([k,n,t])=>`<label for="k_${k}">${n}</label><div><input id="k_${k}" type="number" step="any" min="0" data-keret="${k}" ${ro} value="${esc(K[k]??'')}" ${tip(t)}><span class="dim">${esc(t)}</span></div>`).join('')}
+  <label for="k_ki">Ki fizet</label><div><input id="k_ki" type="text" data-keret="ki_fizet" ${ro} value="${esc(K.ki_fizet??'')}" ${tip('Szabad szöveg embernek: ki állja a világ költségét. A mag nem használja.')}><span class="dim">Szabad szöveg embernek; a mag nem használja.</span></div>
+  <label for="k_alap">Alap elme</label><div><select id="k_alap" data-keret="alap_elme" ${ro} ${tip('Ezzel az elmével gondolkodik egy lakó, amíg mást nem választ.')}>${Object.keys(M).map(n=>`<option ${K.alap_elme===n?'selected':''}>${esc(n)}</option>`).join('')}</select><span class="dim">Ezzel gondolkodik egy lakó, amíg mást nem választ.</span></div></div>
+  <h3 ${tip('Az elmék, amelyek között a lakók válthatnak. Mindegyik egy modell, a legnagyobb árával.')}>Elmék</h3><table><thead><tr><th ${tip('Így hívják az elmét a világban; a lakó ezzel a névvel vált rá.')}>Név</th><th ${tip('Min keresztül hívja a mag a modellt, például: claude = a gépen bejelentkezett claude parancs; openrouter = OpenRouter, közös kulccsal. A lista a magból jön.')}>Hívó</th><th ${tip('A modell azonosítója a hívónál.')}>Modell</th><th ${tip('Egy gondolat legfeljebb ennyibe kerülhet dollárban. A mag hívás előtt ennyit foglal le a lakó energiájából.')}>Foglalás ($)</th><th ${tip('Ingyenes modell: a hívás az árlap fix kis árába kerül.')}>Ingyenes</th><th ${tip('Az elme többi mezője a keret.json-ban (például max_token). A helyi modell wattja itt írható, a többi csak látszik; a fájlban kézzel írható, a szerkesztő megőrzi.')}>Egyéb mezők</th><th ${tip('Itt veheted ki az elmét az árlapból.')}>Művelet</th></tr></thead><tbody>
+  ${Object.entries(M).map(([n,m])=>`<tr data-m="${esc(n)}"><td>${esc(n)}</td><td><select data-mod="hivo" ${ro} ${tip('A mag ezeket a hívókat ismeri: '+A.hivok.join(', ')+'.')} aria-label="${esc(n)} hívója">${[...new Set([...A.hivok,m.hivo].filter(Boolean))].map(x=>`<option ${m.hivo===x?'selected':''}>${esc(x)}</option>`).join('')}</select></td><td><input type="text" data-mod="modell" ${ro} value="${esc(m.modell??'')}" ${tip('A modell azonosítója, ahogy a hívó várja.')} aria-label="${esc(n)} modellje"></td><td><input type="number" step="any" min="0" data-mod="foglalas" ${ro} value="${esc(m.foglalas??'')}" ${tip('Egy gondolat legnagyobb ára dollárban.')} aria-label="${esc(n)} foglalása"></td><td><input type="checkbox" data-mod="ingyenes" ${ro} ${m.ingyenes?'checked':''} ${tip('Jelöld be, ha ez a modell ingyenes.')} aria-label="${esc(n)} ingyenes"></td><td class="dim">${m.hivo==='ollama'?`<label>watt <input type="number" step="any" min="0" data-mod="watt" ${ro} value="${esc(m.watt??'')}" style="width:80px" ${tip('Hány wattot fogyaszt a gép, amíg ez a modell számol. Ebből lesz az ára. Kötelező.')} aria-label="${esc(n)} wattja"></label> `:''}${esc(Object.entries(m).filter(([k])=>!['hivo','modell','foglalas','ingyenes',m.hivo==='ollama'?'watt':''].includes(k)).map(([k,v])=>k+': '+JSON.stringify(v)).join(', ')||(m.hivo==='ollama'?'':'nincs'))}</td><td><button data-act="modki" class="veszely" ${ro} ${tip('Kiveszi ezt az elmét az árlapból.')}>Kivesz</button></td></tr>`).join('')}</tbody></table>
+  <p><button data-act="ujmod" ${ro} ${tip('Új elmét vesz fel az árlapra. Mentésig csak itt látszik.')}>+ Új elme</button></p>`}
+const BM=[['szunet_mp','Szünet két gondolat között (másodperc)','Ha van új dolog a lakó előtt, ennyit vár a következő gondolatig.'],['leghosszabb_szunet_mp','Leghosszabb szünet (másodperc)','Ha nincs új dolog, a szünet minden gondolat után duplázódik, legfeljebb eddig.'],['ablak','Hány sort lát a múltból','Egy lakó a közös történet utolsó ennyi sorát kapja meg, és mindent, ami neki új.'],['max_lako','Legfeljebb hány ügynök élhet itt','Ha ennyien élnek, nem születhet új lakó.']];
+function beallHtml(){const B=beall(),ro=olvashato()?'disabled':'';
+  return `<p class="kis">${esc(NEVEK.beallitas[1])} Amit üresen hagysz, ott a mag alapértéke él. Fájl: beallitas.json</p><div class="urlap">${BM.map(([k,n,t])=>`<label for="b_${k}">${n}</label><div><input id="b_${k}" type="number" step="any" min="0" data-beall="${k}" ${ro} value="${esc(B[k]??'')}" placeholder="${esc(W.alap_beallitas[k])}" ${tip(t+'\nA mag alapértéke: '+W.alap_beallitas[k])}><span class="dim">${esc(t)} A mag alapértéke: ${esc(W.alap_beallitas[k])}.</span></div>`).join('')}</div>`}
+
+// elemtár
+function tarRajz(){
+  const f=W&&W.szovegek[sel]?W.szovegek[sel].fajta:null;
+  $('#tszuro').innerHTML=[['ide',f?`Ide illők: ${fajtaNev(f)}`:'Ide illők','Csak azok az elemek, amelyek a középen megnyitott részbe valók.'],['mind','Mind','Az elemtár minden eleme, fajtától függetlenül.']].map(([k,n,t])=>`<button data-tszuro="${k}" aria-pressed="${tszuro===k}" ${tip(t)}>${esc(n)}</button>`).join('');
+  if(!A)return;const x=A.elemtar.filter(e=>tszuro==='mind'||e.fajta===f);
+  $('#tar').innerHTML=x.map(e=>`<div class="tar"><p><b>${esc(e.nev)}</b> <span class="cimke" ${tip((A.fajtak[e.fajta]||[0,'Saját fajta.'])[1])}>${esc(fajtaNev(e.fajta))}</span>${e.nyelv&&e.nyelv!=='magyar'?` <span class="cimke" ${tip('Ennek az elemnek a szövege nem magyar.')}>${esc(e.nyelv)}</span>`:''}</p>
+   <button data-act="betesz" data-e="${esc(e.id)}" ${!W||!W.szovegek[sel]||olvashato()?'disabled':''} ${tip(W&&W.szovegek[sel]?`A szöveg végére teszi ezt az elemet ide: ${docNevTeljes(sel)}. Utána átírhatod és mozgathatod.`+(f&&e.fajta!==f?`\nFigyelem: ez „${fajtaNev(e.fajta)}” fajta elem, a megnyitott rész „${fajtaNev(f)}”.`:''):'Előbb nyiss meg középen egy szöveget.')}>Hozzáad</button>
+   <p class="dim">${esc(e.mire)}</p><details><summary ${tip('Megmutatja az elem teljes szövegét és azt, hogy honnan való.')}>Szöveg és forrás</summary><pre>${esc(e.szoveg)}</pre><p class="dim">Forrás: ${esc(e.forras||'nincs megadva')} · Fájl: elemtar/${esc(e.id)}.md</p></details></div>`).join('')
+   ||`<p class="kis">${f?'Ilyen fajta elem még nincs az elemtárban.':'Ehhez a részhez nem tartozik elemtári elem: ezt űrlapon állítod be.'} A „Mind” gomb minden elemet megmutat.</p>`}
+
+// előnézet
+function eloLakoRajz(){const s=$('#elako');if(!W){s.innerHTML='';return}
+  s.innerHTML=lakok().map(l=>`<option value="${esc(l)}" ${l===elako?'selected':''}>${esc(l)}${(jog()[l]||{}).ember?' (ember)':''}</option>`).join('')||'<option value="">nincs lakó</option>'}
+function eloKer(ms=500){clearTimeout(eloIdo);eloIdo=setTimeout(eloKuld,ms)}
+function csomag(){return {id:W.id,torol:W.torol,szovegek:Object.fromEntries(Object.entries(W.szovegek).map(([u,d])=>[u,{alap:d.alap,fej:d.fej,elemek:d.elemek.map(e=>({szoveg:e.szoveg,veg:e.veg,...(e.elem?{elem:e.elem}:{})}))}])),json:Object.fromEntries(Object.entries(W.json).map(([n,x])=>[n,{alap:x.alap,adat:x.adat}]))}}
+async function eloKuld(){if(!W)return;const n=++eloSzam;
+  try{const r=await api('/api/elonezet',{...csomag(),lako:elako});if(n!==eloSzam)return;E=r;eloRajz()}
+  catch(h){if(n!==eloSzam)return;E=null;$('#elo2').innerHTML=`<p style="color:var(--piros)">Az előnézet nem készült el: ${esc(h.message)}</p>`}}
+function kiemel(t){ // a középen megnyitott szöveg elemei kék háttérrel
+  const d=W.szovegek[sel];let ki=esc(t);if(!d)return ki;
+  for(const e of d.elemek){const s=esc(e.szoveg.trim());if(s.length>2&&ki.includes(s))ki=ki.replace(s,()=>`<mark>${s}</mark>`)}return ki}
+function eloRajz(){
+  const o=$('#elo2');if(!E||!elako){o.innerHTML='<p class="kis">Nincs lakó, akinek promptot lehetne mutatni. Vegyél fel egyet bal oldalt.</p>';return}
+  const l=E.lakok.find(x=>x.nev===elako);
+  if(E.rendszer==null){o.innerHTML='<p class="kis">Ez a lakó még nincs a világban.</p>';return}
+  const tok=s=>Math.round(s.length/3),r=E.rendszer,p=E.pillanat;
+  let h='';
+  if(l&&l.ember)h+=`<p class="kis"><b>${esc(elako)} ember:</b> neki a mag nem hív modellt, ezért ezt a promptot senki nem kapja meg. Így nézne ki, ha ügynök volna.</p>`;
+  else if(l&&!l.lat.length)h+=`<p class="kis" style="color:var(--sarga)"><b>${esc(elako)} egy helyet sem lát:</b> amíg a Jogoknál nem kap helyet, a mag nem futtatja.</p>`;
+  else if(l&&!l.ir.length)h+=`<p class="kis" style="color:var(--sarga)"><b>${esc(elako)} sehol nem írhat:</b> gondolkodni fog, de amit mond, nem kerül sehová.</p>`;
+  h+=`<h3 ${tip('A rendszerprompt: törvény, szokások, közös készségek, a lakó saját szövege. Minden gondolatnál ugyanez megy el, a mag Indito.rendszer függvénye rakja össze.')}>Rendszerprompt · ${hu(r.length)} jel, kb. ${hu(tok(r))} token</h3><pre>${kiemel(r)}</pre>`;
+  if(p!=null)h+=`<h3 ${tip('A pillanat: hol van a lakó, kik vannak vele, mennyi az energiája, mi történt, és milyen formában válaszoljon. A mag Indito.pillanat függvénye rakja össze minden gondolat előtt; itt üres naplóval és energia nélkül látod.')}>Pillanat, üres naplóval · ${hu(p.length)} jel, kb. ${hu(tok(p))} token</h3><pre>${kiemel(p)}</pre>`;
+  else h+=`<p class="kis" style="color:var(--sarga)">${esc(E.pillanat_hiba||'A pillanat szövege nem készült el.')}</p>`;
+  h+=`<p class="kis" ${tip('A tokenszám becslés: jelek száma osztva hárommal. A pontos számot csak a modell tudja megmondani.')}>A kék hátterű rész az, amit középen szerkesztesz. A tokenszám becslés (3 jel = 1 token).</p>`;
+  o.innerHTML=h;const m=o.querySelector('mark');if(m)o.scrollTop=Math.max(0,m.offsetTop-o.offsetTop-60)}
+
+// ---------- párbeszédablak
+function ujVilag(alap){
+  ablak(`<h2>${alap?'Másolat készítése':'Új világ'}</h2><p class="dim">Új mappa jön létre itt: ${esc(A.uj_vilag_helye)}. Más mappához nem nyúl.</p>
+  <label for="uv_nev">A világ neve</label><input id="uv_nev" name="nev" type="text" required maxlength="40" value="${alap?esc(slug(alap.split('/')[1]+'2')):''}" ${tip('Ebből lesz a mappa neve: kisbetű és szám, ékezet nélkül, legfeljebb 20 jel.')}>
+  <label for="uv_alap">Miből induljon</label><select id="uv_alap" name="alap" ${tip('Üres világ: csak az árlap és a beállítások. Másolat: egy meglévő világ minden szövege, napló és könyvelés nélkül.')}><option value="">üres világ</option>${(alap&&!A.vilagok.some(x=>x.id===alap)?[{id:alap,nev:alap.split('/')[1],futott:1}]:[]).concat(A.vilagok).map(x=>`<option value="${esc(x.id)}" ${alap===x.id?'selected':''}>másolat erről: ${esc(x.nev)}${x.futott?' (történet nélkül)':''}</option>`).join('')}</select>
+  ${gombok('Létrehozás','Létrehozza az új mappát, és megnyitja. Modellt nem indít.')}`,async f=>{const r=await api('/api/uj',{nev:f.nev,alap:f.alap||null});await betolt();El.hoz();App.ugrik(['v',r.id,'szerk'])})}
+function ujResz(f){
+  const [mappa,fajl,nev]=MAPPA[f],tar=A.elemtar.filter(e=>e.fajta===f);
+  ablak(`<h2>Új ${nev}</h2><label for="ur_nev">Név</label><input id="ur_nev" name="nev" type="text" required maxlength="40" ${tip('Ebből lesz a mappa neve: kisbetű és szám, ékezet nélkül, legfeljebb 20 jel. A lakó ezzel a névvel szerepel a naplóban.')}>
+  ${f==='lako'?`<label for="ur_ki">Kicsoda</label><select id="ur_ki" name="ember" ${tip('Ügynök: a mag futtatja, modell gondolkodik helyette. Ember: ő maga ír.')}><option value="">ügynök (modell gondolkodik helyette)</option><option value="1">ember (ő maga ír)</option></select>`:''}
+  <label for="ur_alap">Miből induljon</label><select id="ur_alap" name="alap" ${tip('Üresen, vagy egy elemtári elem szövegével. Utána bármennyi elemet tehetsz még bele.')}><option value="">${f==='lako'?'csak a neve':'üres'}</option>${tar.map(e=>`<option value="${esc(e.id)}">elemtárból: ${esc(e.nev)}</option>`).join('')}</select>
+  ${gombok('Felvétel','Felveszi a világba. Mentésig csak itt látszik, a mappában még nem.')}`,async x=>{
+    const n=slug(x.nev),ut=`${mappa}/${n}/${fajl}`;if(!n)throw new Error('A névben legyen betű vagy szám.');
+    if(W.szovegek[ut]||W.torol.includes(`${mappa}/${n}`))throw new Error('Ilyen nevű már van ebben a világban (vagy most vetted ki: előbb ments).');
+    const e=tar.find(t=>t.id===x.alap),d={fajta:f,alap:null,van:false,allapot:'nincs_jegyzet',fej:'',elemek:[]};
+    if(f!=='lako')d.fej=e&&e.fej?e.fej.replace(/^name:.*$/m,'name: '+n):`---\nname: ${n}\ndescription: \n---\n`;
+    if(f==='lako')d.elemek.push({szoveg:x.ember?`${x.nev.trim()}, ember.`:`A neved: ${n}.`,veg:'\n'});
+    if(e)d.elemek.push({szoveg:e.szoveg,veg:'\n',elem:e.id});
+    W.szovegek[ut]=d;if(f==='lako'){jog()[n]=x.ember?{ember:true,ir:[]}:{ir:[]};if(!x.ember)elako=n}
+    sel=ut;rendez(d);valtozott();rajz()})}
+function tarba(i){const d=W.szovegek[sel],e=d.elemek[i];
+  ablak(`<h2>Mentés az elemtárba</h2><p class="dim">Új szövegfájl jön létre az elemtárban. A világ nem változik.</p>
+  <label for="te_nev">Az elem neve</label><input id="te_nev" name="nev" type="text" required maxlength="60" ${tip('Rövid név, amelyről felismered a listában.')}>
+  <label for="te_mire">Mire való</label><input id="te_mire" name="mire" type="text" maxlength="200" ${tip('Egy mondat arról, mikor érdemes betenni.')}>
+  <label for="te_f">Fajta</label><select id="te_f" name="fajta" ${tip('Melyik részbe való ez az elem.')}>${Object.keys(A.fajtak).map(f=>`<option value="${f}" ${f===d.fajta?'selected':''}>${esc(fajtaNev(f))}</option>`).join('')}</select>
+  <label>Szöveg</label><pre>${esc(e.szoveg)}</pre>${gombok('Mentés az elemtárba','Létrehozza az új elemet. Meglévő elemet nem ír felül.')}`,async f=>{
+    const r=await api('/api/elem',{...f,szoveg:e.szoveg,forras:`saját szöveg a szerkesztőből (${W.nev}, ${sel})`});A.elemtar=(await api('/api/allapot')).elemtar;e.elem=r.id;delete e.kezi;valtozott();kozepRajz();tarRajz();szol('Az elem bekerült az elemtárba.')})}
+
+// ---------- műveletek
+function rendez(d){ // szerkezeti változás után: minden elem végén legyen sortörés, az utolsó után ne maradjon üres sor
+  d.elemek.forEach((e,i)=>{const utolso=i===d.elemek.length-1;if(!e.veg.includes('\n'))e.veg='\n';if(utolso&&/\n.*\n/s.test(e.veg))e.veg='\n'})}
+async function ment(tudom){
+  try{const r=await api('/api/ment',{...csomag(),tudom:!!tudom});const mit=r.irt.length+r.kivett.length;await nyit(W.id);A=await api('/api/allapot');const f=r.irt.concat(r.kivett.map(x=>x+' (kivéve, a kuka mappában)'));szol(mit?`Mentve: ${f.length} fájl.`:'Nem volt mit menteni: a fájlok egyeznek.');$('#allapot').dataset.tip=mit?'A legutóbbi mentés ezeket írta:\n'+f.join('\n'):''}
+  catch(h){if(h.adat&&h.adat.futott)biztos('Ez a világ már futott. A naplója és a könyvelése nem változik, de amit most átírsz, attól a világ a következő gondolattól más lesz. Ha az eredetit meg akarod őrizni, készíts előbb másolatot történet nélkül.','Mégis mentem','A módosított szövegeket ebbe a már futott világba írja.',()=>ment(true));else szol(h.message,1)}}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('#szerk button,#vgomb button');if(!b||b.disabled)return;const act=b.dataset.act,d=W&&W.szovegek[sel],el=b.closest('.elem'),i=el?+el.dataset.i:-1;
+  if(b.dataset.resz){sel=b.dataset.resz;if(W.szovegek[sel]&&W.szovegek[sel].fajta==='lako'){elako=nevResz(sel);eloLakoRajz();eloKer(0)}listaRajz();kozepRajz();tarRajz();eloRajz();return}
+  if(b.dataset.tszuro){tszuro=b.dataset.tszuro;tarRajz();return}
+  if(act==='ment')ment();
+  else if(act==='ujra'){if(piszkos)biztos('A nem mentett módosításaid elvesznek.','Újratöltés','Újraolvassa a világot a lemezről.',()=>nyit(W.id));else if(W)nyit(W.id)}
+  else if(act==='masol')ujVilag(App.id);
+  else if(act==='ujresz')ujResz(b.dataset.f);
+  else if(act==='sajat'){d.elemek.push({szoveg:'',veg:'\n'});rendez(d);valtozott();kozepRajz();meretFrissit();const t=document.querySelectorAll('#kt textarea[data-sz]');t[t.length-1].focus()}
+  else if(act==='betesz'){const e=A.elemtar.find(x=>x.id===b.dataset.e);d.elemek.push({szoveg:e.szoveg,veg:'\n',elem:e.id});rendez(d);valtozott();kozepRajz();meretFrissit();$('#kt').scrollTop=1e9}
+  else if(act==='fel'||act==='le'){const j=act==='fel'?i-1:i+1;[d.elemek[i],d.elemek[j]]=[d.elemek[j],d.elemek[i]];rendez(d);valtozott();kozepRajz()}
+  else if(act==='elemki'){d.elemek.splice(i,1);rendez(d);valtozott();kozepRajz();meretFrissit()}
+  else if(act==='tarba')tarba(i);
+  else if(act==='kivesz'){const f=d.fajta,n=nevResz(sel),m=`${MAPPA[f][0]}/${n}`;
+    if(f==='hely'&&W.naplos_helyek.includes(n)){szol(`A(z) ${n} helynek naplója van, ezért nem vehető ki. A Jogoknál veheted el a hozzáférést.`,1);return}
+    biztos(`Kiveszed ezt a ${MAPPA[f][2]}t: <b>${esc(n)}</b>? Mentéskor a mappája a világ kuka mappájába kerül, nem törlődik.`,'Kivétel',`Kiveszi a világból. Mentésig az Újratöltés visszahozza.`,()=>{
+      if(d.van)W.torol.push(m);delete W.szovegek[sel];const J=jog();
+      if(f==='lako'){delete J[n];if(elako===n)elako=lakok()[0]||null}
+      if(f==='hely')for(const r of Object.values(J))for(const k of['ir','nez'])if(Array.isArray(r[k]))r[k]=r[k].filter(x=>x!==n);
+      sel=ALL[0];valtozott();rajz()})}
+  else if(act==='ujmod')ablak(`<h2>Új elme</h2><label for="um">Az elme neve</label><input id="um" name="nev" type="text" required maxlength="20" ${tip('Így hívják a világban, például: kicsi, nagy.')}>${gombok('Felvétel','Felveszi az árlapra. A modellt és az árát utána a táblázatban add meg.')}`,x=>{const n=slug(x.nev),K=keret();if(!n)throw new Error('A névben legyen betű vagy szám.');K.modellek=K.modellek||{};if(K.modellek[n])throw new Error('Ilyen nevű elme már van.');K.modellek[n]={hivo:'claude',modell:'',foglalas:0.002};valtozott();kozepRajz()});
+  else if(act==='modki'){const n=b.closest('tr').dataset.m;delete keret().modellek[n];valtozott();kozepRajz()}
+});
+document.addEventListener('input',ev=>{
+  const x=ev.target,d=W&&W.szovegek[sel];
+  if(x.matches('textarea[data-sz]')){const e=d.elemek[+x.closest('.elem').dataset.i];e.szoveg=x.value;delete e.kezi;nyujt(x);x.closest('.elem').querySelector('.lab span').textContent=hu(x.value.length)+' jel';meretFrissit();valtozott()}
+  else if(x.matches('textarea[data-fej]')){d.fej=x.value&&!x.value.endsWith('\n')?x.value+'\n':x.value;nyujt(x);valtozott()}});
+document.addEventListener('change',ev=>{
+  const x=ev.target;
+  if(x.id==='elako'){elako=x.value;eloKer(0);return}
+  if(x.matches('[data-ures]')){const e=W.szovegek[sel].elemek[+x.closest('.elem').dataset.i];e.veg=x.checked?'\n\n':'\n';valtozott();return}
+  if(x.matches('[data-ujszulott]')){const J=jog();if(x.checked)J._ujszulott={ir:[]};else delete J._ujszulott;valtozott();kozepRajz();return}
+  if(x.dataset.jog){const l=x.closest('tr').dataset.l,J=jog(),r=J[l]=J[l]||{};
+    if(x.dataset.jog==='ember'){if(x.checked)r.ember=true;else delete r.ember;listaRajz();eloLakoRajz()}
+    else if(x.dataset.jog==='felel'){if(x.value)r.felel=x.value;else delete r.felel}
+    else{const h=x.dataset.h;for(const k of['ir','nez']){r[k]=(r[k]||[]).filter(y=>y!==h);if(x.value===k)r[k].push(h);if(!r[k].length&&k==='nez')delete r[k]}}
+    valtozott();if(x.dataset.jog==='ember')kozepRajz();return}
+  if(x.dataset.keret){const K=keret(),k=x.dataset.keret;if(x.type==='number'){if(x.value==='')delete K[k];else K[k]=Number(x.value)}else if(x.value===''&&k!=='ki_fizet')delete K[k];else K[k]=x.value;valtozott();return}
+  if(x.dataset.mod){const m=keret().modellek[x.closest('tr').dataset.m],k=x.dataset.mod;if(x.type==='checkbox'){if(x.checked)m[k]=true;else delete m[k]}else if(x.type==='number'){if(x.value!=='')m[k]=Number(x.value)}else m[k]=x.value;valtozott();if(k==='hivo')kozepRajz();return}
+  if(x.dataset.beall){const B=beall(),k=x.dataset.beall;if(x.value==='')delete B[k];else B[k]=Number(x.value);valtozott();return}});
+window.addEventListener('beforeunload',ev=>{if(piszkos){ev.preventDefault();ev.returnValue=''}});
+
+async function mutat(id,resz){ // a router hívja; a nem mentett módosítás csak kérdés után veszhet el
+  if(!A)await betolt();
+  if(piszkos&&W&&W.id!==id){const regi=W.id;App.ugrik(['v',regi,'szerk']);biztos(`A(z) <b>${esc(W.nev)}</b> világban nem mentett módosításaid vannak. Ha másik világot nyitsz meg, elvesznek.`,'Másik világ megnyitása','Megnyitja a kiválasztott világot, a nem mentett módosítások nélkül.',()=>{piszkos=false;App.ugrik(['v',id,'szerk',...(resz?[resz]:[])])});return}
+  if(resz)sel=resz;
+  if(piszkos){if(resz){elako=nevResz(resz)||elako;rajz();eloKer(0)}else{App.fej();szol('Van nem mentett módosításod.')}return}
+  if(!W||W.id!==id)W=null;await nyit(id);if(resz&&W.szovegek[resz]&&W.szovegek[resz].fajta==='lako'){elako=nevResz(resz);rajz();eloKer(0)}}
+return {mutat,betolt,ujVilag,get A(){return A},get piszkos(){return piszkos},get id(){return W&&W.id},irhato:()=>W&&W.irhato,ujLako(){ujResz('lako')}}
+})();
+// ---------- ágensek és elemek
+const Ag=(()=>{let szuro='mind',ujIde=null;
+  function rajz(){const A=Sz.A,F=[...new Set(A.elemtar.map(e=>e.fajta))],x=A.elemtar.filter(e=>szuro==='mind'||e.fajta===szuro),nev=f=>(A.fajtak[f]||[f])[0];
+    $('#agens').innerHTML=`<section class="pan"><div class="fej"><h2 ${tip('Minden ügynök a saját világaidból és a mag mintáiból.')}>Ágensek</h2><span class="dim">${A.agensek.length} ágens</span></div><div class="gorg"><table><thead><tr><th ${tip('Az ügynök neve. Kattintásra megnyílik a szerkesztőben.')}>Név</th><th ${tip('Melyik világban él.')}>Világ</th><th ${tip('Milyen elemekből áll a saját szövege.')}>Miből áll</th><th ${tip('A saját szövege, ahogy a prompt végére kerül.')}>Saját szövege</th></tr></thead><tbody>${A.agensek.map(a=>`<tr data-ag="${esc(a.nev)}" data-w="${esc(a.vilag)}" tabindex="0" ${tip((a.irhato?'Kattintásra megnyílik a szerkesztőben.':'Minta: megnézheted, és a világáról készült másolatban átírhatod.'))}><td>${esc(a.nev)}</td><td>${esc(a.vilagnev)}${a.irhato?'':' <span class="dim">(minta)</span>'}</td><td>${a.elemek.map(esc).join(', ')||'–'}</td><td class="dim">${esc(a.szoveg.length>160?a.szoveg.slice(0,160).replace(/\s+\S*$/,'')+' …':a.szoveg)}</td></tr>`).join('')||'<tr><td colspan="4" class="dim">Még nincs ágens.</td></tr>'}</tbody></table></div></section>
+    <section class="pan"><div class="fej"><h2 ${tip('Kész szövegdarabok, amelyekből ágenst és világot raksz össze. Új elem a szerkesztőben készül: egy szövegnél az Elemtárba gombbal.')}>Elemtár</h2><span class="dim">${A.elemtar.length} elem</span></div><div class="szuro">${[['mind','Mind'],...F.map(f=>[f,nev(f)])].map(([k,n])=>`<button data-asz="${esc(k)}" aria-pressed="${szuro===k}" ${tip(k==='mind'?'Minden elem.':(A.fajtak[k]||[0,'Saját fajta.'])[1])}>${esc(n)}</button>`).join('')}</div><div class="gorg">${x.map(e=>`<div class="tar"><p><b>${esc(e.nev)}</b> <span class="cimke">${esc(nev(e.fajta))}</span>${e.nyelv&&e.nyelv!=='magyar'?` <span class="cimke">${esc(e.nyelv)}</span>`:''}</p><p class="dim">${esc(e.mire)}</p><details><summary ${tip('Az elem teljes szövege, és hogy honnan való.')}>Szöveg és forrás</summary><pre>${esc(e.szoveg)}</pre><p class="dim">Forrás: ${esc(e.forras||'nincs megadva')}</p></details></div>`).join('')}</div></section>`}
+  document.addEventListener('click',ev=>{const t=ev.target.closest('#agens [data-ag]'),b=ev.target.closest('#agens [data-asz]');if(t)App.ugrik(['v',t.dataset.w,'szerk',`lakok/${t.dataset.ag}/LAKO.md`]);else if(b){szuro=b.dataset.asz;rajz()}});
+  document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('#agens tr[data-ag]')){ev.preventDefault();ev.target.click()}});
+  return {async mutat(){await Sz.betolt();if(App.nezet==='agens')rajz()},
+   uj(){const V=Sz.A.vilagok.filter(v=>v.irhato);if(!V.length)return App.uzen('Még nincs saját világod. Előbb hozz létre egyet a Világok lapon.',1);
+    ablak(`<h2>Új ágens</h2><label for="ua">Melyik világba</label><select id="ua" name="w" ${tip('Egy ágens mindig egy világban él. Később másik világba is felvehetsz ugyanilyet, ha az elemeit elmented az elemtárba.')}>${V.map(v=>`<option value="${esc(v.id)}">${esc(v.nev)}</option>`).join('')}</select>${gombok('Tovább','Megnyitja a világot a szerkesztőben, és ott megkérdezi az ágens nevét.')}`,async f=>{App.ugrik(['v',f.w,'szerk']);const t0=Date.now();const v=()=>{if(Sz.id===f.w&&!$('#dlg').open)Sz.ujLako();else if(Date.now()-t0<5000)setTimeout(v,100)};setTimeout(v,100)})}}})();
+addEventListener('hashchange',App.ut);
+Sz.betolt().catch(()=>{}).then(()=>{App.ut();El.kerdez()});
+</script></body></html>
